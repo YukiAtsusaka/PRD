@@ -1,40 +1,11 @@
 library(dplyr)
-library(stringr)
 library(here)
 library(readr)
 
-# Atsusaka, Yuki. 2025. "Analyzing Ballot Order Effects When Voters Rank
-# Candidates." Political Analysis 33(1): 64-72.
-#
-# Alaska U.S. House (U.S. Representative) Qualtrics survey -- *forced*
-# ranking task (rank ALL four candidates). C4_* columns in
-# qualtrics_Alaska_nonnumeric.csv. Same 354 Lucid respondents complete
-# both this forced task and the optional sibling task (C3_*, in
-# atsusaka-2025-akhouse-survey-optional.csv) plus the AK Senate ranking
-# tasks (C5_*/C6_*). Order of forced/optional within each election is
-# randomized per the paper.
-#
-# This Qualtrics survey is INDEPENDENT of the CVR sibling files
-# atsusaka_2025_akusrep_full.csv / _partial.csv (real cast ballots from
-# the 2022 Alaska U.S. Representative election); 4 candidates are the same.
-#
-# Treatment: ballot/display order. Randomization is per-respondent --
-# `treat = 0` for all, with per-row permutation in `display_order`.
-#
-# Four candidates (column number -> standardized name; same labels as
-# CVR sibling files):
-#   C4_1 = Nick Begich      (Registered Republican)   -> ch_begich
-#   C4_2 = Chris Bye        (Registered Libertarian)  -> ch_bye
-#   C4_3 = Sarah Palin      (Registered Republican)   -> ch_palin
-#   C4_4 = Mary S. Peltola  (Registered Democrat)     -> ch_peltola
-#
-# Values in C4_* are 1..4 (forced full ranking); all 354 respondents
-# rank all 4 candidates.
-
 # 1. Load
-col_names <- names(read_csv(here("raw", "qualtrics_Alaska_nonnumeric.csv"),
+col_names <- names(read_csv(here("raw", "Atsusaka2025_Alaska.csv"),
                             n_max = 0, show_col_types = FALSE))
-df <- read_csv(here("raw", "qualtrics_Alaska_nonnumeric.csv"),
+df <- read_csv(here("raw", "Atsusaka2025_Alaska.csv"),
                skip = 3, col_names = col_names, show_col_types = FALSE)
 
 # 2. Items
@@ -76,7 +47,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "atsusaka-2025-house-full.csv"))
+write_csv(dt, here("political-rankings", "atsusaka-2025-house-full.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

@@ -1,5 +1,4 @@
 library(dplyr)
-library(tidyr)
 library(here)
 library(readr)
 library(haven)
@@ -14,10 +13,10 @@ library(haven)
 #   Avalos (Latino), Yee (Chinese Am), Adachi (Chinese Am), Chiu (Chinese Am),
 #   Herrera (Latino), Rees (White), Dufty (White), Lee (Chinese Am),
 #   Hall (White), Alioto-Pier (White), plus others
-# Treatment: ethnic endorsement experiment (treat 1-5, from exit_1_voters.dta)
+# Treatment: ethnic endorsement experiment (treat 1-5, from BoudreauElmendorfMacKenzie2019.dta)
 
 # 1. Load
-df <- read_dta(here("raw", "exit_1_voters.dta"))
+df <- read_dta(here("raw", "BoudreauElmendorfMacKenzie2019.dta"))
 
 # 2. Items
 # Candidate IDs from the candidates file (exit_1_cands-1.dta):
@@ -68,7 +67,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 5. Export
-write_csv(dt, here("standardized", "boudreau-etal-2019-mayoral.csv"))
+write_csv(dt, here("political-rankings", "boudreau-etal-2019-mayoral.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

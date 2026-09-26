@@ -1,7 +1,4 @@
 library(dplyr)
-library(tidyr)
-library(stringr)
-library(magrittr)
 library(here)
 library(readr)  
 library(haven)
@@ -44,7 +41,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "krupnov-levine-2019.csv"))
+write_csv(dt, here("political-rankings", "krupnov-levine-2019.csv"))
 
  
  

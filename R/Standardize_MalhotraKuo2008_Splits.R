@@ -3,22 +3,8 @@ library(here)
 library(readr)
 library(haven)
 
-# Malhotra & Kuo 2008 (JoP) — "Attributing Blame: The Public's Response to
-# Hurricane Katrina"
-#
-# PAIRWISE SPLITS of the 4-arm `cond` cue experiment (3 files).
-# Sibling of the original 4-arm file `malhotra-kuo-2008.csv` (kept).
-#
-# Original cond -> treat (after `- 1L`):
-#   treat = 0  Control (names only)
-#   treat = 1  + Public office (e.g. "Louisiana Governor Kathleen Blanco")
-#   treat = 2  + Political party (e.g. "Kathleen Blanco (Democrat)")
-#   treat = 3  + Both office AND party
-#
-# Each split pairs the control (0) against ONE cue treatment, relabeled to 1.
-
 # 1. Load raw
-df <- read_sav(here("raw", "Katrina_Blame_Data.sav"))
+df <- read_sav(here("raw", "MalhotraKuo2008.sav"))
 
 # 2. Items
 rank_columns <- c("blanco", "brown", "bush", "chertoff", "landrieu", "nagin", "vitter")
@@ -26,7 +12,7 @@ items        <- c("ch_blanco", "ch_brown", "ch_bush", "ch_chertoff",
                   "ch_landrieu", "ch_nagin", "ch_vitter")
 stopifnot(all(rank_columns %in% names(df)))
 
-# 3. Treatment (0-indexed cue condition)
+# 3. Treatment  
 df <- df %>% mutate(treat_cue = as.integer(cond) - 1L)
 
 # 4. Rename + recode rank columns (negatives -> NA)
@@ -53,7 +39,7 @@ build_split <- function(df, base_arm, treat_arm, out_name) {
     select(unit, id, treat, starts_with("ch_"),
            form, female, age, educ, ideology, partyid3)
   names(d) <- tolower(names(d))
-  write_csv(d, here("standardized", out_name))
+  write_csv(d, here("political-rankings", out_name))
   cat(sprintf("  %s: %d rows (control -> treat=0, cue arm %d -> treat=1)\n",
               out_name, nrow(d), treat_arm))
   invisible(d)

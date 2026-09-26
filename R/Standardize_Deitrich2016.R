@@ -1,7 +1,6 @@
 library(dplyr)
 library(tidyr)
 library(stringr)
-library(magrittr)
 library(here)
 library(readr)  
 library(haven)
@@ -14,7 +13,7 @@ df <- df %>%
   mutate(id = row_number())
 items <- c("ch_recipientgovernment", "ch_internationalorganization", "ch_internationalNGOs", "ch_localNGOs", "ch_privatesector")
 
-# 3. Treatment: pivot the three treatment-question columns into long format
+# 3. Treatment 
 df <- df %>%
   pivot_longer(
     cols = c(q133, q126, q128),,
@@ -34,7 +33,13 @@ df <- df %>%
     )
   )
 
-# 4. Choice columns
+# 4. Choice columns. Also flip rank direction to PRD convention (1 = MOST
+#    preferred delivery channel, 5 = LEAST). Raw q133/q126/q128 use the
+#    opposite convention (1 = least preferred, 5 = most preferred) — verified
+#    empirically: GOOD-recipient scenario has mean 4.76 (government most-
+#    favored there); CORRUPT and WEAK have means 2.98 / 3.31.
+df <- df %>%
+  mutate(recipientgovernment_rank = 6L - as.integer(recipientgovernment_rank))
 df$internationalorganization_rank <- NA
 df$internationalNGOs_rank <- NA
 df$localNGOs_rank <- NA
@@ -58,7 +63,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "deitrich-2016.csv"))
+write_csv(dt, here("political-rankings", "deitrich-2016.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

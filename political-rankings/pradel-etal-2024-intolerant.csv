@@ -1,0 +1,396 @@
+unit,civil,uncivil,intolerant,threatening,ranking,treat,treatment,pid,rank1,gender,agegroup,racecat_anes,educ,fil_lurker_visit,anger,disgust,pid7
+1,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1991 or later,White,College,At least once a week but not every day,90,70,Independent
+2,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1959-1974,White,College,Every day,0,8,Strong Republican
+3,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,Hispanic,High school graduate,Every day,36,60,Leaning Democrat
+4,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1975-1990,Black,High school graduate,Every day,80,86,Democrat
+5,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,60,100,Strong Democrat
+6,2,3,1,4,2314,0,control,Independent,intolerant,Female,Born 1975-1990,Race other/multiple,Postgraduate (e.g. Masters),Every day,50,50,Independent
+7,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,95,100,Strong Democrat
+8,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,50,60,Democrat
+9,4,1,2,3,4123,0,control,Democrat,uncivil,Female,Born 1959-1974,White,High school graduate,Every day,100,100,Strong Democrat
+10,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,40,41,Democrat
+11,4,1,2,3,4123,0,control,Democrat,uncivil,Female,Born 1991 or later,White,"High school graduate,College",Every day,100,100,Leaning Democrat
+12,3,2,1,4,3214,1,intolerant,Independent,intolerant,Male,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,0,9,Independent
+13,4,2,3,1,4231,1,intolerant,Independent,threatening,Female,Born 1959-1974,White,High school graduate,Every day,100,100,Independent
+14,3,2,1,4,3214,0,control,Independent,intolerant,Male,Born 1991 or later,White,High school graduate,At least once a week but not every day,10,5,Independent
+15,4,2,1,3,4213,0,control,Republican,intolerant,Male,Born 1975-1990,White,College,Every day,6,6,Leaning Republican
+16,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,Hispanic,High school graduate,Every day,58,66,Leaning Democrat
+17,2,3,1,4,2314,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,Race other/multiple,College,Every day,0,90,Democrat
+18,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1943-1958,White,Professional degree,Every day,60,100,Democrat
+19,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,60,70,Democrat
+20,1,4,2,3,1423,1,intolerant,Independent,civil,Male,Born 1991 or later,White,College,Every day,53,52,Independent
+21,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1975-1990,White,High school graduate,At least once a week but not every day,16,18,Independent
+22,4,2,1,3,4213,0,control,Independent,intolerant,Male,Born 1975-1990,White,High school graduate,Every day,0,0,Independent
+23,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,At least once a week but not every day,61,100,Leaning Democrat
+24,4,1,3,2,4132,1,intolerant,Democrat,uncivil,Male,Born 1975-1990,Black,High school graduate,Every day,0,29,Democrat
+25,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,89,96,Democrat
+26,3,1,2,4,3124,0,control,Democrat,uncivil,Male,Born 1959-1974,White,PhD,Every day,68,86,Strong Democrat
+27,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1975-1990,White,"College,Postgraduate (e.g. Masters)",Every day,90,100,Democrat
+28,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,7,62,Strong Democrat
+29,4,3,1,2,4312,1,intolerant,Independent,intolerant,Female,Born 1975-1990,White,Less than high school,Every day,100,100,Independent
+30,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1975-1990,White,High school graduate,Every day,20,70,Leaning Republican
+31,3,1,2,4,3124,0,control,Democrat,uncivil,Male,Born 1975-1990,Race other/multiple,College,Every day,62,70,Leaning Democrat
+32,3,2,1,4,3214,0,control,Independent,intolerant,Female,Born 1991 or later,Black,Postgraduate (e.g. Masters),Every day,58,90,Independent
+33,1,3,2,4,1324,1,intolerant,Republican,civil,Male,Born 1975-1990,White,High school graduate,Every day,0,0,Leaning Republican
+34,4,1,2,3,4123,0,control,Democrat,uncivil,Female,Born 1991 or later,White,High school graduate,Every day,100,100,Strong Democrat
+35,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Male,Born 1959-1974,White,College,Every day,51,51,Strong Democrat
+36,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1959-1974,White,College,Every day,47,56,Leaning Republican
+37,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1959-1974,White,PhD,Every day,67,83,Strong Democrat
+38,3,1,2,4,3124,0,control,Democrat,uncivil,Male,Born 1975-1990,Black,High school graduate,Every day,30,15,Leaning Democrat
+39,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1975-1990,White,College,Every day,55,90,Leaning Democrat
+40,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,NA,High school graduate,Every day,0,70,Leaning Democrat
+41,1,3,2,4,1324,0,control,Republican,civil,Female,Born 1975-1990,White,College,Less often,0,0,Strong Republican
+42,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,Postgraduate (e.g. Masters),Every day,85,100,Strong Democrat
+43,1,3,2,4,1324,1,intolerant,Republican,civil,Male,Born 1975-1990,Race other/multiple,Postgraduate (e.g. Masters),A few times a month,0,0,Leaning Republican
+44,4,2,1,3,4213,0,control,Republican,intolerant,Female,Born 1975-1990,Hispanic,Postgraduate (e.g. Masters),Every day,0,0,Leaning Republican
+45,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,30,50,Strong Democrat
+46,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,30,35,Strong Republican
+47,2,1,4,3,2143,1,intolerant,Democrat,uncivil,Male,Born 1975-1990,White,College,Every day,72,60,Democrat
+48,1,3,2,4,1324,0,control,Independent,civil,Male,Born 1975-1990,White,High school graduate,At least once a week but not every day,0,0,Independent
+49,1,3,2,4,1324,1,intolerant,Independent,civil,Male,Born 1991 or later,Race other/multiple,College,Every day,0,50,Independent
+50,2,4,1,3,2413,0,control,Independent,intolerant,Male,Born 1975-1990,Black,College,Every day,20,19,Independent
+51,1,3,2,4,1324,0,control,Democrat,civil,Other,Born 1991 or later,White,High school graduate,At least once a week but not every day,40,55,Leaning Democrat
+52,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1991 or later,White,College,At least once a week but not every day,60,75,Strong Democrat
+53,3,1,2,4,3124,1,intolerant,Independent,uncivil,Male,Born 1991 or later,White,Professional degree,Less often,30,80,Independent
+54,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,Professional degree,Every day,80,80,Democrat
+55,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,At least once a week but not every day,8,19,Democrat
+56,4,2,1,3,4213,0,control,Independent,intolerant,Other,Born 1991 or later,White,High school graduate,Every day,96,100,Independent
+57,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1991 or later,Race other/multiple,Postgraduate (e.g. Masters),Every day,75,100,Independent
+58,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1975-1990,NA,High school graduate,Every day,66,76,Independent
+59,4,1,2,3,4123,1,intolerant,Independent,uncivil,Female,Born 1991 or later,White,High school graduate,Every day,82,88,Independent
+60,3,1,2,4,3124,0,control,Democrat,uncivil,Male,Born 1991 or later,Race other/multiple,College,At least once a week but not every day,37,55,Democrat
+61,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1975-1990,White,Professional degree,At least once a week but not every day,37,47,Leaning Republican
+62,4,3,2,1,4321,1,intolerant,Democrat,threatening,Male,Born 1959-1974,White,College,Every day,100,65,Democrat
+63,1,2,3,4,1234,0,control,Republican,civil,Male,Born 1975-1990,White,High school graduate,At least once a week but not every day,0,0,Republican
+64,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,90,85,Strong Democrat
+65,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,Black,High school graduate,Every day,0,0,Leaning Democrat
+66,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,90,99,Democrat
+67,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1975-1990,Black,College,A few times a month,50,95,Strong Democrat
+68,3,2,1,4,3214,0,control,Independent,intolerant,Female,Born 1991 or later,White,College,Every day,70,100,Independent
+69,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1991 or later,White,College,Every day,76,85,Democrat
+70,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,Professional degree,Every day,81,52,Democrat
+71,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1975-1990,White,College,At least once a week but not every day,72,73,Strong Democrat
+72,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1975-1990,White,College,Less often,51,100,Independent
+73,2,3,1,4,2314,0,control,Republican,intolerant,Male,Born 1975-1990,White,College,Every day,54,56,Leaning Republican
+74,4,2,1,3,4213,0,control,Independent,intolerant,Male,Born 1975-1990,Race other/multiple,College,Every day,51,52,Independent
+75,4,2,1,3,4213,0,control,Republican,intolerant,Male,Born 1975-1990,White,College,At least once a week but not every day,8,16,Leaning Republican
+76,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1975-1990,Race other/multiple,College,Every day,5,29,Leaning Democrat
+77,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,100,100,Strong Democrat
+78,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,College,Every day,77,100,Democrat
+79,1,3,2,4,1324,0,control,Republican,civil,Male,Born 1991 or later,White,College,Every day,20,9,Leaning Republican
+80,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,80,100,Strong Democrat
+81,3,2,1,4,3214,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,Black,Postgraduate (e.g. Masters),Every day,50,50,Leaning Democrat
+82,1,2,3,4,1234,0,control,Independent,civil,Male,Born 1975-1990,Black,High school graduate,Every day,9,1,Independent
+83,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,Hispanic,High school graduate,Every day,60,70,Leaning Democrat
+84,3,1,2,4,3124,1,intolerant,Republican,uncivil,Male,Born 1991 or later,White,College,Every day,0,0,Strong Republican
+85,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),At least once a week but not every day,0,20,Democrat
+86,4,2,3,1,4231,1,intolerant,Democrat,threatening,Female,Born 1991 or later,Black,High school graduate,At least once a week but not every day,25,55,Democrat
+87,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1959-1974,White,High school graduate,Every day,100,100,Leaning Republican
+88,4,2,1,3,4213,0,control,Republican,intolerant,Male,Born 1975-1990,Race other/multiple,College,Every day,76,79,Leaning Republican
+89,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,59,86,Strong Democrat
+90,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,Race other/multiple,High school graduate,Every day,71,77,Democrat
+91,3,2,1,4,3214,0,control,Independent,intolerant,Other,Born 1991 or later,White,"High school graduate,College",Every day,72,88,Independent
+92,3,1,2,4,3124,1,intolerant,Republican,uncivil,Male,Born 1991 or later,Hispanic,High school graduate,Every day,11,12,Republican
+93,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1975-1990,White,High school graduate,Every day,80,100,Independent
+94,1,2,3,4,1234,0,control,Republican,civil,Female,Born 1975-1990,White,College,Every day,44,34,Republican
+95,1,2,3,4,1234,0,control,Republican,civil,Female,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,0,0,Leaning Republican
+96,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,31,48,Leaning Republican
+97,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,89,90,Strong Democrat
+98,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,41,100,Leaning Democrat
+99,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,76,80,Strong Democrat
+100,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1991 or later,Race other/multiple,College,Every day,38,47,Independent
+101,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,55,100,Strong Democrat
+102,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1959-1974,Race other/multiple,College,Every day,85,100,Independent
+103,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,61,100,Democrat
+104,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,White,Less than high school,Every day,100,100,Strong Democrat
+105,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,68,65,Democrat
+106,1,3,2,4,1324,0,control,Independent,civil,Female,Born 1943-1958,White,College,Every day,4,10,Independent
+107,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1991 or later,Race other/multiple,College,Every day,95,96,Democrat
+108,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,Black,Postgraduate (e.g. Masters),Every day,79,87,Democrat
+109,4,2,1,3,4213,0,control,Republican,intolerant,Male,Born 1991 or later,Hispanic,High school graduate,Every day,0,0,Leaning Republican
+110,3,1,2,4,3124,1,intolerant,Republican,uncivil,Male,Born 1975-1990,White,College,Every day,4,0,Leaning Republican
+111,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,20,80,Strong Democrat
+112,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1975-1990,Race other/multiple,PhD,Every day,61,80,Leaning Democrat
+113,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,Less than high school,Every day,100,100,Strong Democrat
+114,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,85,81,Democrat
+115,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,58,59,Strong Democrat
+116,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1959-1974,White,College,Every day,17,65,Leaning Democrat
+117,3,1,2,4,3124,0,control,Democrat,uncivil,Female,Born 1943-1958,White,Postgraduate (e.g. Masters),At least once a week but not every day,0,86,Strong Democrat
+118,3,2,1,4,3214,0,control,Independent,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,91,100,Independent
+119,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,42,68,Leaning Democrat
+120,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,100,100,Strong Democrat
+121,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,87,100,Democrat
+122,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1943-1958,White,College,Every day,91,100,Democrat
+123,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,65,69,Leaning Republican
+124,4,1,3,2,4132,0,control,Democrat,uncivil,Female,Born 1991 or later,Hispanic,High school graduate,Every day,80,100,Democrat
+125,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,90,100,Strong Democrat
+126,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,College,At least once a week but not every day,50,85,Democrat
+127,2,3,1,4,2314,0,control,Democrat,intolerant,Female,Born 1991 or later,Black,High school graduate,Every day,55,86,Strong Democrat
+128,4,2,1,3,4213,0,control,Independent,intolerant,Male,Born 1975-1990,White,College,Every day,70,80,Independent
+129,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,92,100,Strong Democrat
+130,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1991 or later,White,"High school graduate,College",Every day,81,100,Strong Democrat
+131,4,1,2,3,4123,0,control,Democrat,uncivil,Other,Born 1991 or later,White,Professional degree,Every day,68,60,Strong Democrat
+132,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,80,100,Independent
+133,4,3,1,2,4312,1,intolerant,Independent,intolerant,Male,Born 1975-1990,Hispanic,High school graduate,Every day,100,100,Independent
+134,1,3,2,4,1324,0,control,Democrat,civil,Male,Born 1975-1990,Hispanic,High school graduate,Every day,0,0,Democrat
+135,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,100,100,Leaning Democrat
+136,3,2,1,4,3214,1,intolerant,Republican,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,62,63,Leaning Republican
+137,1,2,4,3,1243,0,control,Independent,civil,Male,Born 1975-1990,White,College,Every day,0,0,Independent
+138,1,2,3,4,1234,0,control,Republican,civil,Male,Born 1991 or later,White,College,Every day,0,0,Strong Republican
+139,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1943-1958,White,College,Every day,100,100,Democrat
+140,2,3,1,4,2314,0,control,Democrat,intolerant,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,51,60,Leaning Democrat
+141,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,100,100,Democrat
+142,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,71,77,Strong Democrat
+143,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,College,At least once a week but not every day,62,87,Democrat
+144,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,100,100,Strong Democrat
+145,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,75,75,Strong Democrat
+146,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,Black,College,At least once a week but not every day,100,100,Democrat
+147,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,Hispanic,College,Every day,96,99,Strong Democrat
+148,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,Race other/multiple,College,Every day,60,81,Democrat
+149,1,3,2,4,1324,0,control,Independent,civil,Male,Born 1959-1974,White,Postgraduate (e.g. Masters),Less often,19,0,Independent
+150,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1943-1958,White,High school graduate,Every day,33,78,Strong Democrat
+151,1,3,2,4,1324,0,control,Democrat,civil,Female,Born 1975-1990,Black,College,Every day,10,9,Democrat
+152,3,1,2,4,3124,1,intolerant,Republican,uncivil,Male,Born 1975-1990,White,College,A few times a month,38,38,Leaning Republican
+153,1,2,3,4,1234,0,control,Republican,civil,Male,Born 1991 or later,Race other/multiple,Postgraduate (e.g. Masters),At least once a week but not every day,0,0,Strong Republican
+154,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,Race other/multiple,High school graduate,Less often,56,100,Leaning Democrat
+155,3,2,1,4,3214,0,control,Independent,intolerant,Female,Born 1991 or later,Race other/multiple,College,Every day,56,83,Independent
+156,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1991 or later,White,College,Every day,100,95,Leaning Republican
+157,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,Race other/multiple,College,Every day,51,90,Democrat
+158,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,64,75,Strong Democrat
+159,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1975-1990,White,College,Every day,60,30,Leaning Republican
+160,4,1,3,2,4132,0,control,Democrat,uncivil,Female,Born 1991 or later,Hispanic,College,Every day,100,100,Democrat
+161,3,1,2,4,3124,0,control,Democrat,uncivil,Female,Born 1991 or later,White,College,Every day,72,84,Strong Democrat
+162,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,College,Every day,50,100,Leaning Democrat
+163,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1991 or later,Black,College,Every day,57,74,Leaning Democrat
+164,4,2,1,3,4213,1,intolerant,Independent,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,21,86,Independent
+165,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1991 or later,Hispanic,High school graduate,Every day,15,35,Leaning Democrat
+166,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1991 or later,Black,College,Every day,91,100,Democrat
+167,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,College,A few times a month,30,40,Leaning Democrat
+168,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,100,100,Strong Democrat
+169,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,NA,College,Every day,90,99,Democrat
+170,2,3,1,4,2314,1,intolerant,Independent,intolerant,Male,Born 1991 or later,Race other/multiple,High school graduate,Every day,0,0,Independent
+171,3,2,1,4,3214,1,intolerant,Republican,intolerant,Female,Born 1991 or later,White,College,Every day,21,19,Leaning Republican
+172,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1991 or later,Black,High school graduate,Every day,30,20,Leaning Democrat
+173,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,Hispanic,College,Every day,19,59,Leaning Democrat
+174,4,3,1,2,4312,1,intolerant,Independent,intolerant,Female,Born 1959-1974,White,High school graduate,Every day,83,82,Independent
+175,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1991 or later,Hispanic,"High school graduate,College",Every day,100,82,Independent
+176,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1975-1990,White,College,Every day,75,100,Democrat
+177,2,3,1,4,2314,0,control,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,80,100,Leaning Democrat
+178,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,96,100,Democrat
+179,4,1,3,2,4132,1,intolerant,Democrat,uncivil,Male,Born 1975-1990,White,College,Every day,23,54,Democrat
+180,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,76,82,Leaning Democrat
+181,3,1,2,4,3124,0,control,Republican,uncivil,Female,Born 1959-1974,White,High school graduate,Every day,25,10,Leaning Republican
+182,4,1,2,3,4123,0,control,Independent,uncivil,Male,Born 1991 or later,Hispanic,High school graduate,Every day,84,86,Independent
+183,4,2,1,3,4213,0,control,Republican,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,0,50,Republican
+184,4,1,2,3,4123,1,intolerant,Independent,uncivil,Female,Born 1991 or later,White,High school graduate,Every day,70,75,Independent
+185,4,1,2,3,4123,0,control,Independent,uncivil,Male,Born 1975-1990,White,High school graduate,Every day,30,33,Independent
+186,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,At least once a week but not every day,72,100,Democrat
+187,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,100,100,Democrat
+188,4,2,1,3,4213,0,control,Independent,intolerant,Male,Born 1975-1990,Race other/multiple,Professional degree,Every day,37,30,Independent
+189,3,1,2,4,3124,1,intolerant,Republican,uncivil,Male,Born 1991 or later,White,College,Every day,30,25,Republican
+190,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,60,81,Strong Democrat
+191,1,4,3,2,1432,0,control,Republican,civil,Male,Born 1959-1974,Race other/multiple,Postgraduate (e.g. Masters),Every day,60,51,Leaning Republican
+192,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Other,Born 1991 or later,White,College,Every day,75,100,Strong Democrat
+193,4,2,1,3,4213,1,intolerant,Independent,intolerant,Female,Born 1943-1958,White,Postgraduate (e.g. Masters),At least once a week but not every day,60,20,Independent
+194,4,3,1,2,4312,0,control,Independent,intolerant,Female,Born 1991 or later,Hispanic,College,Every day,58,100,Independent
+195,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,52,62,Leaning Democrat
+196,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,Race other/multiple,College,Every day,100,100,Democrat
+197,2,3,1,4,2314,0,control,Independent,intolerant,Male,Born 1991 or later,Black,College,Every day,0,0,Independent
+198,4,1,2,3,4123,0,control,Independent,uncivil,Male,Born 1991 or later,White,Less than high school,At least once a week but not every day,0,0,Independent
+199,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,89,100,Democrat
+200,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1991 or later,Black,Postgraduate (e.g. Masters),Every day,33,42,Democrat
+201,2,3,1,4,2314,0,control,Democrat,intolerant,Male,Born 1991 or later,Race other/multiple,College,Every day,8,73,Leaning Democrat
+202,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),A few times a month,60,75,Strong Democrat
+203,2,4,1,3,2413,1,intolerant,Independent,intolerant,Male,Born 1991 or later,Black,College,Every day,31,36,Independent
+204,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,Race other/multiple,Professional degree,Every day,70,90,Democrat
+205,4,1,3,2,4132,1,intolerant,Democrat,uncivil,Female,Born 1991 or later,White,College,Every day,58,63,Leaning Democrat
+206,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,High school graduate,At least once a week but not every day,70,96,Democrat
+207,2,3,1,4,2314,0,control,Independent,intolerant,Male,Born 1991 or later,White,College,Every day,69,40,Independent
+208,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,Hispanic,College,At least once a week but not every day,100,100,Democrat
+209,1,3,2,4,1324,0,control,Independent,civil,Male,Born 1975-1990,White,Professional degree,Every day,5,14,Independent
+210,3,1,2,4,3124,1,intolerant,Republican,uncivil,Male,Born 1991 or later,White,College,Every day,9,61,Strong Republican
+211,1,2,3,4,1234,0,control,Independent,civil,Male,Born 1959-1974,White,College,Every day,0,0,Independent
+212,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,100,100,Democrat
+213,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,College,Every day,100,100,Strong Democrat
+214,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,At least once a week but not every day,78,100,Democrat
+215,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1959-1974,White,High school graduate,Every day,100,100,Strong Democrat
+216,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,100,100,Democrat
+217,4,1,2,3,4123,0,control,Democrat,uncivil,Female,Born 1991 or later,Race other/multiple,College,Every day,70,70,Leaning Democrat
+218,4,1,2,3,4123,1,intolerant,Republican,uncivil,Male,Born 1991 or later,White,College,A few times a month,67,81,Republican
+219,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,55,84,Independent
+220,1,2,3,4,1234,0,control,Republican,civil,Female,Born 1991 or later,White,College,At least once a week but not every day,0,42,Republican
+221,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,High school graduate,Every day,90,90,Leaning Democrat
+222,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),At least once a week but not every day,70,80,Democrat
+223,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Male,Born 1991 or later,Race other/multiple,College,Every day,0,100,Democrat
+224,4,1,2,3,4123,0,control,Independent,uncivil,Female,Born 1975-1990,White,College,Every day,100,81,Independent
+225,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,100,100,Strong Democrat
+226,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,Hispanic,High school graduate,Every day,40,70,Leaning Democrat
+227,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,26,8,Democrat
+228,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,81,82,Leaning Democrat
+229,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1991 or later,Hispanic,College,Every day,20,9,Independent
+230,2,3,1,4,2314,0,control,Independent,intolerant,Male,Born 1959-1974,White,College,A few times a month,32,62,Independent
+231,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1959-1974,Race other/multiple,College,A few times a month,100,90,Democrat
+232,4,1,3,2,4132,1,intolerant,Independent,uncivil,Female,Born 1975-1990,White,High school graduate,Every day,100,100,Independent
+233,1,3,2,4,1324,0,control,Republican,civil,Female,Born 1975-1990,White,Professional degree,Every day,0,0,Republican
+234,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,4,44,Democrat
+235,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,NA,College,Every day,54,48,Leaning Democrat
+236,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,0,58,Leaning Democrat
+237,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,High school graduate,Every day,23,83,Democrat
+238,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,100,100,Strong Democrat
+239,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1975-1990,White,College,Every day,11,77,Republican
+240,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,High school graduate,Every day,58,100,Leaning Democrat
+241,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1959-1974,White,PhD,Less often,100,80,Strong Democrat
+242,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1975-1990,White,High school graduate,Every day,34,18,Democrat
+243,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1991 or later,White,College,At least once a week but not every day,100,100,Independent
+244,4,1,2,3,4123,0,control,Independent,uncivil,Female,Born 1975-1990,White,College,Every day,100,100,Independent
+245,1,3,2,4,1324,0,control,Republican,civil,Female,Born 1975-1990,White,College,Every day,0,0,Leaning Republican
+246,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,65,100,Democrat
+247,2,3,1,4,2314,0,control,Independent,intolerant,Female,Born 1975-1990,White,Professional degree,Every day,30,75,Independent
+248,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,87,90,Strong Democrat
+249,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,59,71,Leaning Democrat
+250,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,83,100,Independent
+251,1,3,2,4,1324,0,control,Republican,civil,Male,Born 1975-1990,White,Professional degree,Every day,13,15,Republican
+252,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,College,Every day,95,94,Democrat
+253,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,"Professional degree,College",Every day,80,100,Leaning Democrat
+254,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1991 or later,White,College,Every day,17,100,Independent
+255,4,3,1,2,4312,0,control,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,64,84,Democrat
+256,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1959-1974,White,Postgraduate (e.g. Masters),Every day,0,0,Republican
+257,2,3,1,4,2314,0,control,Independent,intolerant,Male,Born 1975-1990,Black,High school graduate,At least once a week but not every day,0,0,Independent
+258,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1991 or later,White,High school graduate,Less often,100,100,Independent
+259,2,3,1,4,2314,0,control,Democrat,intolerant,Male,Born 1975-1990,Race other/multiple,College,Every day,0,65,Leaning Democrat
+260,2,3,1,4,2314,0,control,Democrat,intolerant,Female,Born 1991 or later,White,College,Every day,85,100,Leaning Democrat
+261,4,3,2,1,4321,0,control,Democrat,threatening,Female,Born 1991 or later,White,College,Every day,81,100,Democrat
+262,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1943-1958,White,High school graduate,Every day,51,32,Republican
+263,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,79,100,Democrat
+264,1,3,2,4,1324,0,control,Democrat,civil,Female,Born 1991 or later,Black,High school graduate,Every day,0,67,Democrat
+265,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1975-1990,White,Professional degree,Every day,10,2,Leaning Republican
+266,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Female,Born 1975-1990,White,College,A few times a month,100,100,Strong Democrat
+267,1,3,2,4,1324,0,control,Independent,civil,Male,Born 1959-1974,White,College,At least once a week but not every day,10,40,Independent
+268,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,Race other/multiple,Postgraduate (e.g. Masters),Every day,81,100,Strong Democrat
+269,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,80,90,Leaning Democrat
+270,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1975-1990,White,Professional degree,At least once a week but not every day,41,81,Strong Democrat
+271,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1959-1974,White,Postgraduate (e.g. Masters),Every day,84,91,Strong Democrat
+272,4,3,1,2,4312,0,control,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,100,100,Strong Democrat
+273,4,2,1,3,4213,1,intolerant,Independent,intolerant,Female,Born 1991 or later,NA,High school graduate,Less often,19,28,Independent
+274,2,4,3,1,2431,0,control,Democrat,threatening,Female,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,71,85,Democrat
+275,4,1,3,2,4132,1,intolerant,Republican,uncivil,Female,Born 1975-1990,White,College,Every day,80,100,Leaning Republican
+276,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,40,90,Strong Democrat
+277,4,2,3,1,4231,1,intolerant,Republican,threatening,Female,Born 1991 or later,White,College,Every day,56,55,Leaning Republican
+278,4,3,1,2,4312,0,control,Democrat,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,81,74,Democrat
+279,4,2,1,3,4213,1,intolerant,Republican,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,61,82,Leaning Republican
+280,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1943-1958,White,College,Every day,18,53,Strong Democrat
+281,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1991 or later,White,High school graduate,Every day,55,95,Democrat
+282,2,3,1,4,2314,0,control,Democrat,intolerant,Female,Born 1975-1990,White,College,Every day,71,65,Democrat
+283,4,1,3,2,4132,1,intolerant,Republican,uncivil,Female,Born 1959-1974,White,College,Every day,70,70,Leaning Republican
+284,3,2,1,4,3214,0,control,Independent,intolerant,Male,Born 1991 or later,Race other/multiple,High school graduate,Every day,14,70,Independent
+285,1,4,3,2,1432,1,intolerant,Republican,civil,Male,Born 1991 or later,White,High school graduate,Every day,67,59,Republican
+286,3,4,1,2,3412,1,intolerant,Republican,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,0,21,Strong Republican
+287,3,2,1,4,3214,0,control,Democrat,intolerant,Other,Born 1991 or later,White,High school graduate,At least once a week but not every day,94,100,Democrat
+288,4,1,3,2,4132,1,intolerant,Republican,uncivil,Female,Born 1991 or later,Hispanic,High school graduate,Every day,43,53,Strong Republican
+289,4,3,1,2,4312,0,control,Republican,intolerant,Male,Born 1975-1990,Black,College,Less often,100,100,Leaning Republican
+290,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1959-1974,White,Postgraduate (e.g. Masters),Every day,80,90,Leaning Republican
+291,3,1,2,4,3124,0,control,Independent,uncivil,Female,Born 1991 or later,White,College,Every day,24,40,Independent
+292,4,1,3,2,4132,1,intolerant,Democrat,uncivil,Male,Born 1991 or later,White,High school graduate,Every day,50,59,Leaning Democrat
+293,1,2,3,4,1234,0,control,Republican,civil,Male,Born 1991 or later,Hispanic,High school graduate,Every day,0,0,Strong Republican
+294,3,2,1,4,3214,0,control,Independent,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,57,39,Independent
+295,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1959-1974,White,College,Every day,65,85,Democrat
+296,3,2,1,4,3214,1,intolerant,Independent,intolerant,Male,Born 1959-1974,White,High school graduate,Every day,0,0,Independent
+297,2,4,1,3,2413,0,control,Democrat,intolerant,Male,Born 1991 or later,White,College,At least once a week but not every day,51,51,Democrat
+298,2,4,1,3,2413,0,control,Democrat,intolerant,Male,Born 1991 or later,White,College,Less often,62,71,Leaning Democrat
+299,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,Hispanic,High school graduate,Every day,14,63,Strong Democrat
+300,4,1,2,3,4123,0,control,Republican,uncivil,Female,Born 1991 or later,White,High school graduate,Every day,55,82,Leaning Republican
+301,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Male,Born 1991 or later,White,High school graduate,Less often,10,75,Democrat
+302,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,Professional degree,At least once a week but not every day,100,100,Democrat
+303,2,1,3,4,2134,0,control,Republican,uncivil,Female,Born 1991 or later,White,College,Every day,65,55,Leaning Republican
+304,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1991 or later,Black,High school graduate,Every day,62,75,Democrat
+305,1,2,3,4,1234,0,control,Independent,civil,Female,Born 1991 or later,Race other/multiple,Postgraduate (e.g. Masters),Every day,28,29,Independent
+306,4,2,1,3,4213,1,intolerant,Independent,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,90,87,Independent
+307,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,Professional degree,Every day,65,96,Strong Democrat
+308,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,Race other/multiple,College,Every day,51,51,Democrat
+309,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,Hispanic,High school graduate,Every day,82,80,Strong Democrat
+310,4,1,3,2,4132,1,intolerant,Independent,uncivil,Male,Born 1975-1990,Hispanic,High school graduate,Every day,93,100,Independent
+311,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1991 or later,White,High school graduate,At least once a week but not every day,89,95,Independent
+312,3,2,1,4,3214,1,intolerant,Independent,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,60,51,Independent
+313,2,3,1,4,2314,0,control,Democrat,intolerant,Female,Born 1975-1990,Race other/multiple,Postgraduate (e.g. Masters),Every day,82,0,Strong Democrat
+314,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1991 or later,White,Professional degree,Every day,70,70,Leaning Democrat
+315,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),A few times a month,88,91,Leaning Democrat
+316,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Female,Born 1975-1990,Hispanic,Postgraduate (e.g. Masters),At least once a week but not every day,78,92,Strong Democrat
+317,3,2,1,4,3214,0,control,Independent,intolerant,Female,Born 1991 or later,Black,High school graduate,A few times a month,100,72,Independent
+318,1,2,3,4,1234,0,control,Independent,civil,Male,Born 1959-1974,White,Professional degree,Less often,0,0,Independent
+319,4,1,2,3,4123,1,intolerant,Independent,uncivil,Female,Born 1991 or later,Race other/multiple,College,At least once a week but not every day,45,64,Independent
+320,3,1,2,4,3124,1,intolerant,Republican,uncivil,Male,Born 1975-1990,White,High school graduate,Every day,8,30,Leaning Republican
+321,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1991 or later,White,High school graduate,Every day,25,66,Independent
+322,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1975-1990,Race other/multiple,College,A few times a month,84,90,Democrat
+323,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Male,Born 1991 or later,Hispanic,High school graduate,Every day,25,100,Democrat
+324,2,3,1,4,2314,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,White,"High school graduate,College",Every day,92,100,Democrat
+325,3,2,1,4,3214,1,intolerant,Independent,intolerant,Female,Born 1991 or later,Race other/multiple,College,Every day,10,60,Independent
+326,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,23,33,Leaning Democrat
+327,4,3,1,2,4312,1,intolerant,Republican,intolerant,Female,Born 1975-1990,White,High school graduate,Every day,80,100,Leaning Republican
+328,3,1,2,4,3124,0,control,Independent,uncivil,Male,Born 1991 or later,Black,High school graduate,Every day,0,0,Independent
+329,4,2,1,3,4213,0,control,Independent,intolerant,Female,Born 1975-1990,White,College,Every day,7,52,Independent
+330,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1991 or later,White,College,Every day,70,75,Independent
+331,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1975-1990,White,Less than high school,Every day,90,90,Strong Democrat
+332,4,2,3,1,4231,1,intolerant,Democrat,threatening,Female,Born 1991 or later,Black,College,Every day,100,100,Democrat
+333,3,1,4,2,3142,1,intolerant,Democrat,uncivil,Other,Born 1991 or later,White,High school graduate,Every day,100,100,Strong Democrat
+334,4,2,3,1,4231,1,intolerant,Democrat,threatening,Male,Born 1991 or later,Black,Postgraduate (e.g. Masters),Every day,78,78,Democrat
+335,4,2,1,3,4213,0,control,Democrat,intolerant,Female,Born 1959-1974,White,High school graduate,Every day,100,100,Democrat
+336,3,2,1,4,3214,0,control,Democrat,intolerant,Female,Born 1943-1958,Black,College,A few times a month,75,90,Democrat
+337,4,1,3,2,4132,1,intolerant,Democrat,uncivil,Female,Born 1991 or later,White,High school graduate,At least once a week but not every day,100,100,Leaning Democrat
+338,2,3,1,4,2314,0,control,Independent,intolerant,Female,Born 1991 or later,Race other/multiple,College,Every day,23,80,Independent
+339,4,1,2,3,4123,0,control,Democrat,uncivil,Female,Born 1991 or later,White,College,Every day,100,100,Strong Democrat
+340,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Female,Born 1991 or later,Hispanic,College,Every day,82,74,Strong Democrat
+341,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,70,100,Democrat
+342,4,1,2,3,4123,1,intolerant,Independent,uncivil,Female,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,21,100,Independent
+343,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1975-1990,White,High school graduate,Every day,61,89,Democrat
+344,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1991 or later,White,College,A few times a month,70,55,Leaning Democrat
+345,4,2,1,3,4213,1,intolerant,Independent,intolerant,Female,Born 1975-1990,Race other/multiple,College,Every day,100,100,Independent
+346,4,1,2,3,4123,0,control,Democrat,uncivil,Male,Born 1991 or later,Race other/multiple,College,Every day,92,68,Strong Democrat
+347,4,2,1,3,4213,0,control,Republican,intolerant,Male,Born 1991 or later,White,College,Every day,56,52,Republican
+348,3,4,1,2,3412,1,intolerant,Independent,intolerant,Male,Born 1975-1990,Race other/multiple,High school graduate,At least once a week but not every day,54,47,Independent
+349,4,2,3,1,4231,0,control,Democrat,threatening,Male,Born 1975-1990,Black,College,Every day,57,46,Leaning Democrat
+350,3,2,1,4,3214,1,intolerant,Republican,intolerant,Male,Born 1975-1990,White,College,Less often,20,75,Leaning Republican
+351,1,4,3,2,1432,0,control,Democrat,civil,Male,Born 1991 or later,Race other/multiple,College,Every day,73,65,Democrat
+352,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,15,30,Democrat
+353,4,2,1,3,4213,1,intolerant,Republican,intolerant,Male,Born 1991 or later,White,College,Every day,0,0,Leaning Republican
+354,1,4,3,2,1432,0,control,Democrat,civil,Male,Born 1991 or later,Race other/multiple,College,Every day,24,23,Leaning Democrat
+355,1,3,2,4,1324,0,control,Republican,civil,Male,Born 1959-1974,Black,College,Every day,0,0,Republican
+356,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,46,40,Leaning Democrat
+357,3,2,1,4,3214,0,control,Independent,intolerant,Male,Born 1991 or later,White,College,At least once a week but not every day,58,69,Independent
+358,4,1,2,3,4123,1,intolerant,Democrat,uncivil,Male,Born 1975-1990,Race other/multiple,College,Less often,20,85,Democrat
+359,4,3,1,2,4312,0,control,Independent,intolerant,Male,Born 1943-1958,White,Postgraduate (e.g. Masters),Less often,29,34,Independent
+360,1,4,2,3,1423,1,intolerant,Republican,civil,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,21,29,Leaning Republican
+361,4,1,2,3,4123,1,intolerant,Independent,uncivil,Male,Born 1991 or later,White,High school graduate,Every day,62,58,Independent
+362,4,2,1,3,4213,0,control,Democrat,intolerant,Male,Born 1975-1990,White,College,Every day,75,85,Leaning Democrat
+363,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,25,65,Democrat
+364,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1975-1990,White,High school graduate,Every day,20,80,Independent
+365,1,3,2,4,1324,0,control,Republican,civil,Male,Born 1959-1974,White,College,Every day,0,0,Republican
+366,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,Race other/multiple,College,Every day,69,100,Democrat
+367,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,1,3,Independent
+368,1,3,2,4,1324,0,control,Republican,civil,Male,Born 1975-1990,White,College,Every day,15,25,Leaning Republican
+369,2,1,3,4,2134,0,control,Independent,uncivil,Male,Born 1975-1990,White,College,At least once a week but not every day,0,10,Independent
+370,3,2,1,4,3214,1,intolerant,Democrat,intolerant,Male,Born 1943-1958,White,High school graduate,Less often,20,69,Strong Democrat
+371,1,3,2,4,1324,0,control,Democrat,civil,Male,Born 1991 or later,White,High school graduate,Every day,10,10,Leaning Democrat
+372,3,1,2,4,3124,1,intolerant,Independent,uncivil,Male,Born 1975-1990,White,Postgraduate (e.g. Masters),Every day,52,68,Independent
+373,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,Postgraduate (e.g. Masters),Every day,100,100,Democrat
+374,3,2,1,4,3214,0,control,Republican,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,0,0,Republican
+375,1,2,3,4,1234,0,control,Independent,civil,Male,Born 1975-1990,White,College,At least once a week but not every day,51,51,Independent
+376,3,1,2,4,3124,1,intolerant,Democrat,uncivil,Male,Born 1991 or later,White,College,Every day,80,100,Democrat
+377,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,"College,PhD",Every day,100,100,Leaning Democrat
+378,4,3,1,2,4312,0,control,Democrat,intolerant,Female,Born 1991 or later,White,High school graduate,At least once a week but not every day,68,75,Leaning Democrat
+379,2,3,1,4,2314,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,Postgraduate (e.g. Masters),A few times a month,29,59,Strong Democrat
+380,1,3,2,4,1324,0,control,Independent,civil,Male,Born 1991 or later,Race other/multiple,College,At least once a week but not every day,17,26,Independent
+381,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,PhD,Every day,100,100,Strong Democrat
+382,3,1,2,4,3124,0,control,Independent,uncivil,Male,Born 1991 or later,White,High school graduate,Every day,28,68,Independent
+383,3,1,2,4,3124,0,control,Independent,uncivil,Male,Born 1991 or later,White,High school graduate,Every day,59,63,Independent
+384,3,2,1,4,3214,1,intolerant,Democrat,intolerant,Male,Born 1975-1990,White,Professional degree,Less often,100,100,Strong Democrat
+385,4,3,1,2,4312,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,100,100,Strong Democrat
+386,4,2,1,3,4213,0,control,Independent,intolerant,Male,Born 1991 or later,Race other/multiple,College,A few times a month,100,100,Independent
+387,1,3,2,4,1324,0,control,Republican,civil,Male,Born 1959-1974,White,Postgraduate (e.g. Masters),Every day,0,0,Strong Republican
+388,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,White,College,Every day,80,91,Democrat
+389,4,2,1,3,4213,0,control,Democrat,intolerant,Other,Born 1991 or later,White,High school graduate,Every day,100,100,Democrat
+390,4,2,1,3,4213,1,intolerant,Independent,intolerant,Male,Born 1991 or later,White,College,Less often,25,50,Independent
+391,4,2,1,3,4213,0,control,Democrat,intolerant,Other,Born 1991 or later,White,College,Every day,74,73,Leaning Democrat
+392,4,2,1,3,4213,1,intolerant,Democrat,intolerant,Male,Born 1991 or later,Hispanic,High school graduate,Every day,83,100,Democrat
+393,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1975-1990,White,High school graduate,Less often,55,71,Strong Democrat
+394,3,2,1,4,3214,0,control,Democrat,intolerant,Male,Born 1991 or later,White,High school graduate,Every day,61,82,Leaning Democrat
+395,3,2,1,4,3214,1,intolerant,Independent,intolerant,Male,Born 1991 or later,Hispanic,College,Every day,18,63,Independent

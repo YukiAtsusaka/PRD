@@ -27,9 +27,13 @@ items <- c("ch_Clark", "ch_Officers", "ch_Hahn", "ch_Steinberg",
 # 3. Recode treatment (matches original script)
 df <- df %>% mutate(treat_info = treat_info - 1L)
 
-# 4. Rename choice columns
+# 4. Rename choice columns + flip rank direction to PRD convention (1 = most
+#    blame, 7 = least). Raw ordinals are 1 = least ... 7 = most per Boudreau's
+#    codebook.
 choice_columns <- grep("blame", names(df), value = TRUE)
-df <- df %>% rename_with(~ items, all_of(choice_columns))
+df <- df %>%
+  rename_with(~ items, all_of(choice_columns)) %>%
+  mutate(across(all_of(items), ~ 8L - as.integer(.)))
 
 # 5. Helper: filter to a pair, relabel treat to 0/1, build standardized frame
 build_split <- function(df, base_arm, treat_arm, out_name) {
@@ -43,7 +47,7 @@ build_split <- function(df, base_arm, treat_arm, out_name) {
     select(unit, id, treat, starts_with("ch_"), everything()) %>%
     select(-c(treat_info, idno, educ, work4law))
   names(d) <- tolower(names(d))
-  write_csv(d, here("standardized", out_name))
+  write_csv(d, here("political-rankings", out_name))
   cat(sprintf("  %s: %d rows (control -> treat=0, treat arm %d -> treat=1)\n",
               out_name, nrow(d), treat_arm))
   invisible(d)

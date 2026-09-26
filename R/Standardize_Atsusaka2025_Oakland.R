@@ -1,5 +1,4 @@
 library(dplyr)
-library(stringr)
 library(here)
 library(readr)
 
@@ -41,7 +40,7 @@ library(readr)
 # The second ranking task (C2_*) is the "forced" full 1..10 version of
 # the same question and is standardized in the sibling script
 # R/Standardize_Atsusaka2025_Oakland_Forced.R ->
-# standardized/atsusaka-2025-oakland-forced.csv.
+# political-rankings/atsusaka-2025-oakland-forced.csv.
 #
 # Note on file format: Qualtrics CSVs have three header rows (variable
 # names, question text, and ImportId metadata) before the actual data.
@@ -49,9 +48,9 @@ library(readr)
 # with skip = 3.
 
 # 1. Load
-col_names <- names(read_csv(here("raw", "qualtrics_Oakland.csv"),
+col_names <- names(read_csv(here("raw", "Atsusaka2025_Oakland.csv"),
                             n_max = 0, show_col_types = FALSE))
-df <- read_csv(here("raw", "qualtrics_Oakland.csv"),
+df <- read_csv(here("raw", "Atsusaka2025_Oakland.csv"),
                skip = 3, col_names = col_names, show_col_types = FALSE)
 
 # 2. Items (in the order they appear in the Qualtrics columns)
@@ -104,7 +103,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "atsusaka-2025-oakland-partial.csv"))
+write_csv(dt, here("political-rankings", "atsusaka-2025-oakland-partial.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

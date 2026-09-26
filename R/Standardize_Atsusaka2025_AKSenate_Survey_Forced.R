@@ -1,5 +1,4 @@
 library(dplyr)
-library(stringr)
 library(here)
 library(readr)
 
@@ -7,7 +6,7 @@ library(readr)
 # Candidates." Political Analysis 33(1): 64-72.
 #
 # Alaska U.S. Senate Qualtrics survey -- *forced* ranking task (rank ALL
-# four candidates). C6_* columns in qualtrics_Alaska_nonnumeric.csv.
+# four candidates). C6_* columns in Atsusaka2025_Alaska.csv.
 # Same 354 Lucid respondents complete both this forced task and the
 # optional sibling task (C5_*, in atsusaka-2025-aksenate-survey-optional.csv).
 # The order of the two tasks is randomized (per the paper). The same
@@ -42,9 +41,9 @@ library(readr)
 # names, question text, and ImportId metadata) before the actual data.
 
 # 1. Load
-col_names <- names(read_csv(here("raw", "qualtrics_Alaska_nonnumeric.csv"),
+col_names <- names(read_csv(here("raw", "Atsusaka2025_Alaska.csv"),
                             n_max = 0, show_col_types = FALSE))
-df <- read_csv(here("raw", "qualtrics_Alaska_nonnumeric.csv"),
+df <- read_csv(here("raw", "Atsusaka2025_Alaska.csv"),
                skip = 3, col_names = col_names, show_col_types = FALSE)
 
 # 2. Items (in the order they appear in the Qualtrics columns)
@@ -86,7 +85,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "atsusaka-2025-senate-full.csv"))
+write_csv(dt, here("political-rankings", "atsusaka-2025-senate-full.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

@@ -1,5 +1,4 @@
 library(dplyr)
-library(stringr)
 library(here)
 library(readr)
 
@@ -43,9 +42,9 @@ library(readr)
 # with skip = 3.
 
 # 1. Load
-col_names <- names(read_csv(here("raw", "qualtrics_Oakland.csv"),
+col_names <- names(read_csv(here("raw", "Atsusaka2025_Oakland.csv"),
                             n_max = 0, show_col_types = FALSE))
-df <- read_csv(here("raw", "qualtrics_Oakland.csv"),
+df <- read_csv(here("raw", "Atsusaka2025_Oakland.csv"),
                skip = 3, col_names = col_names, show_col_types = FALSE)
 
 # 2. Items (in the order they appear in the Qualtrics columns)
@@ -97,7 +96,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "atsusaka-2025-oakland-full.csv"))
+write_csv(dt, here("political-rankings", "atsusaka-2025-oakland-full.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

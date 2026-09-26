@@ -1,7 +1,4 @@
 library(dplyr)
-library(tidyr)
-library(stringr)
-library(magrittr)
 library(here)
 library(readr)  
 library(readxl)
@@ -21,9 +18,10 @@ choice_pattern <- "blame"
 choice_columns <- grep(choice_pattern, names(df), value = TRUE)
 
 df <- df %>%
-  rename_with(~ items, all_of(choice_columns))
-
-head(df)
+  rename_with(~ items, all_of(choice_columns)) %>%
+  # Flip rank direction to PRD convention (1 = most blame, 7 = least). Raw
+  # ordinals are 1 = least blame ... 7 = most blame per Boudreau's codebook.
+  mutate(across(all_of(items), ~ 8L - as.integer(.)))
 
 # 5. Build standardized frame
 dt <- df %>%
@@ -41,7 +39,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "boudreau-etal-2019-police.csv"))
+write_csv(dt, here("political-rankings", "boudreau-etal-2019-police.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

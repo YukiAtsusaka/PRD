@@ -95,7 +95,7 @@ finalize_csv <- function(filename) {
                     filename))
     return(invisible(NULL))
   }
-  path <- here("standardized", filename)
+  path <- here("political-rankings", filename)
   df <- read_csv(path, show_col_types = FALSE, name_repair = "minimal")
 
   # Identify item columns. Three possible incoming layouts:
