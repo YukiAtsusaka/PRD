@@ -1,13 +1,11 @@
 library(dplyr)
 library(tidyr)
-library(stringr)
-library(magrittr)
 library(here)
 library(readr)
 library(readxl)
 
 # 1. Load
-df <- readxl::read_excel(here::here("raw", "HaasandLindstam2023.xlsx"))
+df <- readxl::read_excel(here::here("raw", "HaasLindstam2023.xlsx"))
 
 # 2. Keep Hindu respondents only; drop Muslim respondents (Religion == 2).
 df <- df %>% filter(Religion == 1L)
@@ -46,7 +44,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 7. Export
-write_csv(dt, here("standardized", "haas-lindstam-2023.csv"))
+write_csv(dt, here("political-rankings", "haas-lindstam-2023.csv"))
 
 # 8. Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

@@ -4,7 +4,7 @@ library(readr)
 library(haven)
 
 # 1. Load
-df <- read_sav(here("raw", "Katrina_Blame_Data.sav"))
+df <- read_sav(here("raw", "MalhotraKuo2008.sav"))
 
 # 2. Items (item-rank columns)
 rank_columns <- c("blanco", "brown", "bush", "chertoff", "landrieu", "nagin", "vitter")
@@ -41,7 +41,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "malhotra-kuo-2008.csv"))
+write_csv(dt, here("political-rankings", "malhotra-kuo-2008.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

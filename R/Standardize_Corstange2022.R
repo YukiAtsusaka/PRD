@@ -1,14 +1,11 @@
 library(dplyr)
-library(tidyr)
-library(stringr)
-library(magrittr)
 library(here)
 library(readr)  
 library(haven)
 
 # 1. Load (two waves)
-df_2015 <- read_sav(here("raw", "Syria-2015.sav"))
-df_2017 <- read_sav(here("raw", "Syria-2017.sav"))
+df_2015 <- read_sav(here("raw", "Corstange2022_Syria2015.sav"))
+df_2017 <- read_sav(here("raw", "Corstange2022_Syria2017.sav"))
 
 # 2. Items (shared across both waves)
 items <- c("ch_freesyrianarmy", "ch_syriangovernment", "ch_syrianislamistgroups", "ch_foreignislamistgroups", "ch_kurdishgroups", "ch_hizbalah")
@@ -44,7 +41,7 @@ names(dt_15) <- tolower(names(dt_15))
 glimpse(dt_15)
 
 # 6. Export
-write_csv(dt_15, here("standardized", "corstange-2022-sy2015.csv"))
+write_csv(dt_15, here("political-rankings", "corstange-2022-sy2015.csv"))
 
 # === Wave 2: Syria 2017 ===
 
@@ -77,7 +74,7 @@ names(dt_17) <- tolower(names(dt_17))
 glimpse(dt_17)
 
 # 6. Export
-write_csv(dt_17, here("standardized", "corstange-2022-sy2017.csv"))
+write_csv(dt_17, here("political-rankings", "corstange-2022-sy2017.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

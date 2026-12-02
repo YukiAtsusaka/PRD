@@ -4,7 +4,7 @@ library(readr)
 library(haven)
 
 # 1. Load
-df <- read_dta(here("raw", "Flavin_Hartney_AJPS_replication_board_member_survey.dta"))
+df <- read_dta(here("raw", "FlavinHartney2017.dta"))
 
 # 2. Items
 items <- c("ch_budgetfunding", "ch_teacherquality", "ch_learninggains",
@@ -31,7 +31,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 5. Export
-write_csv(dt, here("standardized", "flavin-hartney-2017.csv"))
+write_csv(dt, here("political-rankings", "flavin-hartney-2017.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

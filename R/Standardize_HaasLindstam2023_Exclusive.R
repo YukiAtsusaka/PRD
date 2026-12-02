@@ -1,12 +1,10 @@
 library(dplyr)
-library(tidyr)
-library(stringr)
 library(here)
 library(readr)
 library(readxl)
 
 # 1. Load + keep Hindu respondents only
-df <- readxl::read_excel(here::here("raw", "HaasandLindstam2023.xlsx")) %>%
+df <- readxl::read_excel(here::here("raw", "HaasLindstam2023.xlsx")) %>%
   filter(Religion == 1L)
 
 # 2. Reconstruct 3-item ranking (see main script)
@@ -34,7 +32,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 5. Export
-write_csv(dt, here("standardized", "haas-lindstam-2023-exclusive.csv"))
+write_csv(dt, here("political-rankings", "haas-lindstam-2023-exclusive.csv"))
 
 # 6. Finalize schema
 source(here::here("R", "finalize_schema.R"))

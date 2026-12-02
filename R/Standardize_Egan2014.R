@@ -1,5 +1,4 @@
 library(dplyr)
-library(tidyr)
 library(here)
 library(readr)
 library(haven)
@@ -98,7 +97,7 @@ cat("Rows by issue:\n"); print(table(dt$wave, dt$issue))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "egan-2014.csv"))
+write_csv(dt, here("political-rankings", "egan-2014.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

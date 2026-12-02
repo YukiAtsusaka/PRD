@@ -4,7 +4,7 @@ library(readr)
 library(haven)
 
 # 1. Load
-df <- read_sav(here("raw", "syria-refugees-sept-10-2015_framing.sav"))
+df <- read_sav(here("raw", "CorstangeYork2018.sav"))
 
 # 2. Items
 items <- c("ch_freesyrianarmy", "ch_syriangovernment", "ch_syrianislamistgroups",
@@ -37,7 +37,7 @@ dt <- df %>%
   mutate(unit = row_number(),
          id = QUEST_ID,
          age = as.integer(Q7),
-         female = as.integer(Q8)) %>%
+         female = as.integer(Q5)) %>%   # Q5 = sex (0=Male, 1=Female); Q8 is education
   select(unit, id, treat, starts_with("ch_"), age, female)
 
 names(dt) <- tolower(names(dt))
@@ -45,7 +45,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "corstange-york-2018.csv"))
+write_csv(dt, here("political-rankings", "corstange-york-2018.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

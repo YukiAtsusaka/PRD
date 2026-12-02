@@ -1,14 +1,12 @@
 library(dplyr)
 library(tidyr)
 library(stringr)
-library(magrittr)
-library(writexl)
 library(here)
 library(readr)  
 library(readxl)
 
 # 1. Load
-df <- readxl::read_excel(here::here("raw", "RathbunandPomeroy2022.xlsx"))
+df <- readxl::read_excel(here::here("raw", "RathbunPomeroy2022.xlsx"))
 
 # 2. Items
 items <- c("ch_Honest", "ch_Intelligent", "ch_Fair", "ch_Friendly", "ch_Resolved", "ch_Organized", "ch_Powerful", "ch_Culture", "ch_Generous")
@@ -66,7 +64,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, "data/rathbun-pomeroy-2022.csv")
+write_csv(dt, here("political-rankings", "rathbun-pomeroy-2022.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

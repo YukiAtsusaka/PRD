@@ -4,7 +4,7 @@ library(readr)
 library(haven)
 
 # 1. Load
-df <- read_dta(here("raw", "GSS_panel06w123_R6a - Stata.dta"))
+df <- read_dta(here("raw", "BakkerLelkesMalka2021_GSS.dta"))
 
 # 2. Items
 items <- c("ch_obey", "ch_thnkself", "ch_workhard", "ch_helpoth", "ch_popular")
@@ -41,7 +41,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "bakker-etal-2021.csv"))
+write_csv(dt, here("political-rankings", "bakker-etal-2021.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

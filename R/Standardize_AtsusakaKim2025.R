@@ -5,10 +5,10 @@ library(haven)
 
 # 1. Load both sources
 e <- new.env()
-load(here("raw", "identity_ranking.Rda"), envir = e)
+load(here("raw", "AtsusakaKim2025_identity.Rda"), envir = e)
 ir <- e$identity_ranking
 
-sav <- read_sav(here("raw", "AmericanRanking_June_2023.sav"))
+sav <- read_sav(here("raw", "AtsusakaKim2025.sav"))
 stopifnot(nrow(ir) == nrow(sav))
 
 # Confirm the two files are row-aligned before column-binding covariates.
@@ -67,7 +67,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "atsusaka-kim-2025.csv"))
+write_csv(dt, here("political-rankings", "atsusaka-kim-2025.csv"))
 
 # Finalize schema: drop ch_ prefix, drop id, add ranking summary column
 source(here::here("R", "finalize_schema.R"))

@@ -1,0 +1,1425 @@
+---
+title: "Guide to the Database of Ranking Data in Political Science\\thanks{This guide is a supplementary document to our manuscript ``Ranking Data in Political Science''.}"
+author:
+  - "Yuki Atsusaka\\orcidlink{0000-0001-5365-1876}\\thanks{Assistant Professor, Hobby School of Public Affairs, University of Houston ([atsusaka@uh.edu]). Corresponding author.}"
+  - "Shubhangi Singh\\orcidlink{0009-0005-6284-9872}\\thanks{Ph.D. Candidate, Department of Economics, University of Houston (ssingh58@cougarnet.uh.edu).}"
+date: "2026-12-02 (Version 0.0.8)"
+
+header-includes:
+  - \usepackage{fontawesome5}
+  - \usepackage{xcolor}
+  - \usepackage{titling}
+  - \pretitle{\begin{center}\LARGE\bfseries}
+  - \posttitle{\par\end{center}}
+  - \newcommand{\orcidlink}[1]{\href{https://orcid.org/#1}{\textcolor[HTML]{A6CE39}{\faOrcid}}}
+output:
+  pdf_document:
+    toc: false
+    toc_depth: 2
+    number_sections: false
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    number_sections: false
+---
+
+# About This Document {.unnumbered .unlisted}
+
+**How to cite this database**
+
+> Atsusaka, Y. and Singh, S. 2026. "Ranking Data in Political Science." *Working Paper*.
+
+**What this database is**
+
+This is a database of ranking data in political science — a collection of ranking data drawn from peer-reviewed political science studies. It compiles a variety of ranking data originally published in a wide range of formats — full rankings, partial rankings, top-$k$ selections, and related elicitations — from survey experiments and observational surveys into a single common schema. The primary purpose of the database is to allow researchers (both applied and methodological) to analyze and reanalyze these political rankings to draw new insights from the data.
+
+**Access and links**
+
+- Archived release: <https://political-rankings.github.io>
+- Project repository: <https://github.com/YukiAtsusaka/PRD>
+- Maintainer contact: [atsusaka\@uh.edu](mailto:atsusaka@uh.edu){.email}
+
+**What this guide offers** This document is a self-contained reference to the database, letting a researcher locate a relevant dataset, understand its ranking structure and treatment design, and load it correctly without consulting the original replication package. **Section 1** summarizes the database and its common schema; **Section 2** details the standardization pipeline, the column layout, and the four ranking types (full, partial, indicator, marginal); **Section 3** indexes all 46 labeled datasets in a single lookup table; **Section 4** documents each study (citation, ranking task, treatment coding, and variables); **Section 5** reports data-quality checks and known caveats; **Section 6** documents the sampling/study selection procedure; **Section 7** describes the AI usage; and **Section 8** records the version history. The standardized CSV files and the scripts that generate them are available in the project repository linked above.
+
+\newpage
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\newpage
+
+# 1. Overview
+
+This codebook documents standardized ranking data from published political science studies. All datasets follow a common schema with standardized variable naming conventions (Section 2). Section 4 documents each study.
+
+**Document summary**
+
+| Field | Value |
+|:-----------------------------------|:-----------------------------------|
+| Version | 0.0.8 |
+| Date | 2026-12-02 |
+| Studies documented | 27 |
+| Labeled datasets (see Section 3) | 46 |
+| Standardized files | 52 |
+| Total observations (primary files) | 45,622 |
+| Total rows (all 52 files, incl. splits) | 57,325 |
+| Common schema | `unit`, `<items>`, `ranking`, `treat`, `<covariates>` (see Section 2) |
+
+The 52 standardized files provide data for 27 distinct published studies. Several studies contribute more than one file:
+
+- **Multi-wave / multi-task studies** (each file is a distinct data source): Corstange 2022 (2 Syria waves), Bakker, Lelkes & Malka 2021 (GSS 5-item ranking), Atsusaka 2025 (three ballot settings $\times$ full/partial task).
+- **Pairwise treatment splits** (subsets of a parent multi-arm file, provided as a convenience for two-arm analysis): Boudreau et al. 2019 (police), Haas & Lindstam 2023, Krupnikov & Levine 2019, Malhotra & Kuo 2008, Nair & Sambanis 2019, and Pradel et al. 2024. There are 19 split files in total; their rows are already counted in their parent files.
+
+The "primary files" observation total (45,622) excludes the 19 pairwise-split files to avoid double counting; the 57,325 figure sums all 52 files.
+
+\newpage
+
+# 2. Common Schema and Data Processing
+
+## 2.1 Data Processing Pipeline
+
+All raw data files were processed using R scripts (`R/Standardize_*.R`) that:
+
+1.  Load raw data from replication packages (`.xlsx`, `.sav`, `.dta`, `.RData`, `.csv`).
+2.  Standardize treatment variables to 0-indexed integers (0 = control, 1+ = treatment arms).
+3.  Rename each ranking column after the item it represents (e.g., `tribe`, `nationality`), with **no prefix**.
+4.  Convert all variable names to lowercase and normalize text.
+5.  Create a unique `unit` row identifier and a `ranking` summary string.
+6.  Export to CSV format in the `political-rankings/` directory.
+
+Each standardize script ends with a call to `finalize_csv()` (in `R/finalize_schema.R`), which enforces the canonical column layout and (re)builds the `ranking` string. The function is idempotent.
+
+<!-- > **Schema change from v1.0.** Version 1.0 of this codebook documented an earlier schema in which ranking columns carried a `ch_` prefix and each row included an `id` column. The current schema (v2.0) drops the `ch_` prefix, drops the `id` column, and adds a single `ranking` summary string placed immediately before `treat`. -->
+
+## 2.2 Common Variable Schema
+
+Every file follows the column order below:
+
+| Position | Variable | Type | Description |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| 1 | `unit` | Integer | Unique row number within the dataset (sequential from 1) |
+| 2 … (1+J) | *item columns* | Numeric | One column per ranked item, named after the item (no prefix). Value = the rank the respondent assigned to that item. |
+| 2+J | `ranking` | String | Single-string summary of the row's ranks (see Section 2.3) |
+| 3+J | `treat` | Integer | Treatment assignment (0 = control; 1, 2, 3 … = treatment arms) |
+| 4+J … | *covariates* | Various | Study-specific demographics, design variables, and other measures |
+
+Item columns encode ranks in a study-specific way that we classify into four **ranking types**:
+
+| Type | Meaning |
+|:-----------------------------------|:-----------------------------------|
+| **full** | Every item receives a distinct rank $1..J$; no missing ranks. |
+| **partial** | Only the top-$m$ items are ranked $1..m$; the remaining items are `NA`. |
+| **indicator** | Item columns are 0/1 dummies for a top-1 (or top-$k$) pick, not ranks. |
+| **marginal** | Only one item's rank is meaningful per row (e.g., a single marginal item elicited under a factorial design); other items are `NA`. |
+
+## 2.3 The `ranking` Column
+
+`ranking` is a compact, one-character-per-position summary of a row's item ranks. Each item position gets exactly one character — a digit (1–9) if that item has a rank, or `-` if it is `NA` / not picked. There is no separator between positions, and the character order matches the item-column order.
+
+| File category | Example |
+|:-----------------------------------|:-----------------------------------|
+| Full ranking, $J<10$ | $J=4$ row $(1,3,4,2)$ $\rightarrow$ `"1342"` |
+| Partial ranking, $J<10$ | $J=5$ row $(1,\text{NA},2,\text{NA},\text{NA})$ $\rightarrow$ `"1-2--"` |
+| Partial ranking, $J\geq10$ (rank values still 1–9) | $(1,\text{NA},\text{NA},2,\text{NA},\dots,3,\text{NA})$ $\rightarrow$ `"1--2-----3-"` |
+| Indicator (top-1 dummies) | row $(1,0,0,0)$ $\rightarrow$ `"1---"` |
+| Marginal (only first column has rank info) | row $(3,\text{NA},\dots,\text{NA})$ $\rightarrow$ `"3------"` |
+
+For files whose maximum rank exceeds 9 (the full 1–10 Oakland ranking, `atsusaka-2025-oakland-full.csv`), a single-character-per-position string is not well defined; `ranking` is set to `NA` for that file by design and users should read the item columns directly.
+
+\newpage
+
+# 3. Dataset Index
+
+The database is organized into **46 labeled datasets**, the analysis-ready units used throughout the accompanying manuscript. Each label names a single standardized file. The table below combines the dataset-level and study-level information that the previous two tables reported separately: the source study with its journal and year; the subfield (AP = American politics, CP = comparative politics, IR = international relations); the number of ranked items ($J$); the ranking type (full, partial, indicator, or marginal); the number of records ($N$); the number of treatment arms; and the standardized file. Rows are grouped by subfield and ordered by $J$.
+
+| Label | Study | Jrnl | Area | Topic | J | Type | N | Arms | File |
+|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|
+| identity | Atsusaka & Kim (2025) | PA | AP | identity | 4 | full | 1,082 | 1 | atsusaka-kim-2025.csv |
+| house-2022 | Atsusaka (2025) | PA | AP | election | 4 | full | 354 | 1 | atsusaka-2025-house- full.csv |
+| house-2022- partial | Atsusaka (2025) | PA | AP | election | 4 | partial | 354 | 1 | atsusaka-2025-house- partial.csv |
+| senate-2022 | Atsusaka (2025) | PA | AP | election | 4 | full | 354 | 1 | atsusaka-2025-senate- full.csv |
+| senate-2022- partial | Atsusaka (2025) | PA | AP | election | 4 | partial | 354 | 1 | atsusaka-2025-senate- partial.csv |
+| toxic-group | Pradel et al. (2024) | APSR | AP | social media | 4 | full | 395 | 2 | pradel-etal-2024- groupeffect.csv |
+| toxic-intolerant | Pradel et al. (2024) | APSR | AP | social media | 4 | full | 395 | 2 | pradel-etal-2024- intolerant.csv |
+| toxic-threat | Pradel et al. (2024) | APSR | AP | social media | 4 | full | 397 | 2 | pradel-etal-2024- threatening.csv |
+| toxic-uncivil | Pradel et al. (2024) | APSR | AP | social media | 4 | full | 395 | 2 | pradel-etal-2024- uncivil.csv |
+| deliberation † | Niemeyer et al. (2024) | APSR | AP | deliberation | 5 | full | 24 | 2 | niemeyer-etal-2024.csv |
+| education | Flavin & Hartney (2017) | AJPS | AP | retrospective voting | 5 | full | 320 | 2 | flavin-hartney-2017.csv |
+| parenting | Bakker et al. (2021) | APSR | AP | child-rearing values | 5 | full | 2,490 | 3 | bakker-etal-2021.csv |
+| issue-counts | Krupnikov & Levine (2019) | JoP | AP | issue importance | 6 | partial | 323 | 2 | krupnikov-levine-2019- statsn.csv |
+| issue-denom | Krupnikov & Levine (2019) | JoP | AP | issue importance | 6 | partial | 317 | 2 | krupnikov-levine-2019- statsndenom.csv |
+| issue-human | Krupnikov & Levine (2019) | JoP | AP | issue importance | 6 | partial | 319 | 2 | krupnikov-levine-2019- humaninterest.csv |
+| issue-stats | Krupnikov & Levine (2019) | JoP | AP | issue importance | 6 | partial | 321 | 2 | krupnikov-levine-2019- statspct.csv |
+| blame-both | Malhotra & Kuo (2008) | JoP | AP | accountability | 7 | full | 200 | 2 | malhotra-kuo-2008- both.csv |
+| blame-office | Malhotra & Kuo (2008) | JoP | AP | accountability | 7 | full | 204 | 2 | malhotra-kuo-2008- office.csv |
+| blame-party | Malhotra & Kuo (2008) | JoP | AP | accountability | 7 | full | 207 | 2 | malhotra-kuo-2008- party.csv |
+| police-pattern | Boudreau et al. (2019) | JoP | AP | police | 7 | full | 1,851 | 2 | boudreau-etal-2019- police-pattern.csv |
+| police-reform | Boudreau et al. (2019) | JoP | AP | police | 7 | full | 1,855 | 2 | boudreau-etal-2019- police-reform.csv |
+| values | Jacoby (2014) | APSR | AP | political values | 7 | full | 775 | 1 | jacoby-2014.csv |
+| principles † | Searing et al. (2019) | APSR | AP | political values | 9 | full | 150 | 2 | searing-etal-2019.csv |
+| ideology | Costa (2021) | AJPS | AP | issue importance | 10 | partial | 3,030 | 9 | costa-2020.csv |
+| oakland-2022 | Atsusaka (2025) | PA | AP | election | 10 | full | 259 | 1 | atsusaka-2025-oakland- full.csv |
+| oakland-2022- partial | Atsusaka (2025) | PA | AP | election | 10 | partial | 259 | 1 | atsusaka-2025-oakland- partial.csv |
+| roadmap | Boudreau et al. (2019) | AJPS | AP | election | 11 | partial | 1,593 | 5 | boudreau-etal-2019- mayoral.csv |
+| something | Egan (2014) | JoP | AP | policy preferences | 3 | full | 9,855 | 2 | egan-2014.csv |
+| goals | Andersen & Moynihan (2016) | JoP | CP | bureaucracy | 3 | marginal | 230 | 4 | andersen-moynihan- 2016.csv |
+| history- exclusive | Haas & Lindstam (2023) | APSR | CP | representation | 3 | full | 239 | 2 | haas-lindstam-2023- exclusive.csv |
+| history- inclusive | Haas & Lindstam (2023) | APSR | CP | representation | 3 | full | 257 | 2 | haas-lindstam-2023- inclusive.csv |
+| kashmir-army | Nair & Sambanis (2019) | IO | CP | identity | 4 | partial | 1,032 | 2 | nair-sambanis-2019- army.csv |
+| kashmir-economic | Nair & Sambanis (2019) | IO | CP | identity | 4 | partial | 989 | 2 | nair-sambanis-2019- growth.csv |
+| kashmir-map | Nair & Sambanis (2019) | IO | CP | identity | 4 | partial | 1,026 | 2 | nair-sambanis-2019- map.csv |
+| kashmir-protest | Nair & Sambanis (2019) | IO | CP | identity | 4 | partial | 981 | 2 | nair-sambanis-2019- protest.csv |
+| phillipines | McMurry (2022) | APSR | CP | recognition | 4 | full | 720 | 3 | mcmurry-2022.csv |
+| religion | McCauley & Posner (2019) | BJPS | CP | identity | 6 | partial | 197 | 2 | mccauley-posner-2019.csv |
+| dispute | Fang & Li (2020) | JoP | CP | territorial disputes | 7 | marginal | 2,160 | 16 | fang-li-2020.csv |
+| sentiment | Fielding (2018) | BJPS | CP | political traditions | 7 | partial | 5,277 | 1 | fielding-2018.csv |
+| morality | Rathbun & Pomeroy (2022) | IO | CP | morality | 9 | partial | 1,245 | 2 | rathbun-pomeroy-2022.csv |
+| edb-rank | Doshi et al. (2019) | IO | IR | business regulation | 189 | partial | 10 | 1 | doshi-etal-2019.csv |
+| aid | Dietrich (2016) | IO | IR | foreign aid | 5 | partial | 222 | 3 | dietrich-2016.csv |
+| sectarian | Corstange & York (2018) | AJPS | IR | civil war | 6 | partial | 2,000 | 8 | corstange-york-2018.csv |
+| syria-2015 | Corstange (2022) | JoP | IR | civil war | 6 | partial | 2,000 | 4 | corstange-2022- sy2015.csv |
+| syria-2017 | Corstange (2022) | JoP | IR | civil war | 6 | partial | 2,000 | 4 | corstange-2022- sy2017.csv |
+| escalation | Lin-Greenberg (2023) | JoP | IR | escalation | 8 | full | 206 | 3 | lingreenberg-2023.csv |
+
+**Derived files not separately labeled.** Six standardized files remain in `political-rankings/` but are *not* among the 46 labeled datasets: the six multi-arm parents `boudreau-etal-2019-police.csv`, `haas-lindstam-2023.csv`, `krupnikov-levine-2019.csv`, `malhotra-kuo-2008.csv`, `nair-sambanis-2019.csv`, and `pradel-etal-2024.csv`, from which the labeled pairwise splits are derived. They are retained for convenience but not counted in the headline 46.
+
+† **Harvard Dataverse-restricted data.** The `deliberation` and `principles` datasets remain in the canonical 46 because the standardize pipelines for these studies are complete and documented (see Study 24 and Study 27 for methodology). The raw data and standardized CSVs are not redistributed in this repository because the authors' Harvard Dataverse terms prohibit it. The `R/Standardize_Niemeyeretal2024.R` and `R/Standardize_SearingJacobyTyner2019.R` scripts are retained; users can download the raw file from the paper's Dataverse replication record and reproduce the CSV locally.
+
+*Journals:* JoP = *Journal of Politics*; AJPS = *American Journal of Political Science*; APSR = *American Political Science Review*; IO = *International Organization*; PA = *Political Analysis*; BJPS = *British Journal of Political Science*.
+
+\newpage
+
+# 4. Per-Study Documentation
+
+Each entry gives the file(s), sample size, ranking items, ranking type, and treatment coding. Item columns appear in file order. Covariates are summarized rather than exhaustively enumerated; consult the CSV headers for the complete covariate list.
+
+\newpage
+
+## Study 1: Andersen & Moynihan (2016)
+
+**File name:** `andersen-moynihan-2016.csv`
+
+**Label:** `goals`
+
+**Number of obs:** 230
+
+**Number of items:** 3
+
+**Type:** marginal
+
+**Arms:** 4
+
+**Citation:** Andersen, S. C. & Moynihan, D. P. 2016. "Bureaucratic Investments in Expertise: Evidence from a Randomized Controlled Field Trial." *The Journal of Politics* 78(4): 1032–1044.
+
+**DOI:** <https://doi.org/10.1086/686029>
+
+**Ranking task:** Educators were asked to rank three educational goals. Only a top-1 indicator for student well-being is present in the released data; the `achievement` and `inclusiveness` positions are not recorded (`NA`). `treat` is a discretion-treatment factor.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `wellbeing` | Binary | 1 = ranked student well-being as top priority, `NA` otherwise (marginal convention) |
+| `achievement` | Integer | Rank of academic achievement (not recorded in released data; `NA`) |
+| `inclusiveness` | Integer | Rank of inclusiveness (not recorded in released data; `NA`) |
+| `ranking` | String | Compact top-1 indicator summary (e.g. `"1--"`) |
+| `treat` | Integer | 0 = No Discretion (control, n=122); 1 = Low (n=38); 2 = Medium (n=35); 3 = High (n=35) |
+| `informationtreatment` | Binary | Information-treatment indicator |
+| `discretiontreatment` | Binary | Discretion-treatment indicator |
+| `group1` | Binary | Design/blocking group indicator |
+
+\newpage
+
+## Study 2: Atsusaka (2025)
+
+**Number of items:** 4 (Senate, House) / 10 (Oakland)
+
+**Type:** full and partial
+
+**Arms:** 1 (no experiment)
+
+**Citation:** Atsusaka, Y. 2025. "Analyzing Ballot Order Effects When Voters Rank Candidates." *Political Analysis* 33(1): 64–72.
+
+**DOI:** <https://doi.org/10.1017/pan.2024.9>
+
+**Ranking task:** Six files from a study of ranked-ballot designs across three ballot settings, each elicited as both a **full** ranking and a **partial** (top-3) ranking. `treat = 0` for all rows; within-respondent display-order randomization is preserved in `display_order`.
+
+| File | Setting | J | Type | N |
+|:----------------------------------|:----------------|:--|:--------------------|:----|
+| `atsusaka-2025-senate-full.csv` | AK U.S. Senate | 4 | full | 354 |
+| `atsusaka-2025-senate-partial.csv` | AK U.S. Senate | 4 | partial (top-3) | 354 |
+| `atsusaka-2025-house-full.csv` | AK U.S. House | 4 | full | 354 |
+| `atsusaka-2025-house-partial.csv` | AK U.S. House | 4 | partial (top-3) | 354 |
+| `atsusaka-2025-oakland-full.csv` | Oakland mayor | 10 | full (1–10) | 259 |
+| `atsusaka-2025-oakland-partial.csv` | Oakland mayor | 10 | partial (top-3 RCV) | 259 |
+
+**Labels** (in table order): `senate-2022`, `senate-2022-partial`, `house-2022`, `house-2022-partial`, `oakland-2022`, `oakland-2022-partial`.
+
+**Items — Senate:** `chesbro`, `kelley`, `murkowski`, `tshibaka`. **House:** `begich`, `bye`, `palin`, `peltola`. **Oakland:** `scott`, `hodge`, `taylor`, `liu`, `thao`, `delafuente`, `villanueva`, `reimann`, `jordan`, `reid`.
+
+**Variables** (common schema across the six files)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| *candidate columns* | Integer | Rank assigned to each candidate (1 = top choice); item set differs by setting (see above). Unranked candidates in partial files are `NA` |
+| `ranking` | String | Compact rank summary (`NA` for `atsusaka-2025-oakland-full.csv`, which uses two-digit ranks 1–10) |
+| `treat` | Integer | `0` for all rows (no experiment) |
+| `age` | Integer | Respondent age in years |
+| `gender` | String | Respondent gender (Female / Male / Other / Prefer not to tell) |
+| `race` | String | Respondent race and ethnicity |
+| `partisanship` | String | Party identification (Democrat / Republican / Independent / Other Party) |
+| `education` | String | Highest level of education |
+| `vote_likelihood` | String | Self-reported likelihood of voting (Very likely … Very unlikely; also "already voted" options) |
+| `display_order` | String | Randomized display order of candidates shown to the respondent |
+
+\newpage
+
+## Study 3: Atsusaka & Kim (2025)
+
+**File name:** `atsusaka-kim-2025.csv`
+
+**Label:** `identity`
+
+**Number of obs:** 1,082
+
+**Number of items:** 4
+
+**Type:** full
+
+**Arms:** 1 (no experiment)
+
+**Citation:** Atsusaka, Y. & Kim, S. S. 2025. "Addressing Measurement Errors in Ranking Questions for the Social Sciences." *Political Analysis* 33(4): 339–360.
+
+**DOI:** <https://doi.org/10.1017/pan.2024.33>
+
+**Ranking task:** Respondents ranked four social/political identities from 1 (most important) to 4 (least important) via drag-and-drop; every row is a valid 1–4 permutation. `treat = 0` for all respondents (methodological study, no experimental manipulation).
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID (1–1,082) |
+| `partisan` | Integer | Rank assigned to partisan identity (1 = most important … 4 = least) |
+| `religious` | Integer | Rank assigned to religious identity (1–4) |
+| `gender` | Integer | Rank assigned to gender identity (1–4) |
+| `racial` | Integer | Rank assigned to racial/ethnic identity (1–4) |
+| `ranking` | String | Compact 1–4 permutation of the four item ranks, in column order (partisan, religious, gender, racial) |
+| `treat` | Integer | Treatment assignment; `0` for all rows (no experiment) |
+| `anc_federal` | Integer | Anchor (known-answer) ranking task: rank assigned to "federal" |
+| `anc_state` | Integer | Anchor ranking task: rank assigned to "state" |
+| `anc_municipal` | Integer | Anchor ranking task: rank assigned to "municipal" |
+| `anc_school` | Integer | Anchor ranking task: rank assigned to "school district" |
+| `anc_correct_identity` | Binary | 1 = respondent gave the correct anchor ordering (data-quality check), 0 = otherwise |
+| `s_weight` | Numeric | Survey sampling weight |
+| `age` | Integer | Respondent age in years |
+| `birthyr` | Integer | Year of birth |
+| `gender_resp` | String | Self-reported gender (Man / Woman / Other / Prefer not to say) |
+| `female` | Binary | 1 = female, 0 = otherwise |
+| `race` | String | Race/ethnicity (8 categories) |
+| `race4` | String | Race/ethnicity collapsed to 4 categories |
+| `hispanic` | String | Hispanic identification (Yes / No) |
+| `educ` | String | Education (6 categories) |
+| `educ4` | String | Education collapsed to 4 categories |
+| `pid3` | String | Party identification, 3-category |
+| `pid7` | String | Party identification, 7-category |
+| `ideo7` | String | Ideological self-placement, 7-category |
+| `religpew` | String | Religious affiliation (Pew categories, 12) |
+| `faminc_new` | String | Family income bracket (17 categories) |
+| `region` | String | Census region (Northeast / Midwest / South / West) |
+| `inputstate` | String | State of residence (50 states + DC) |
+| `item_order` | String | Randomized display order of the four identity items (Qualtrics `randomize(...)` string) |
+
+\newpage
+
+## Study 4: Bakker, Lelkes & Malka (2021)
+
+**File name:** `bakker-etal-2021.csv`
+
+**Label:** `parenting`
+
+**Number of obs:** 2,490
+
+**Number of items:** 5
+
+**Type:** full
+
+**Arms:** 3 (GSS panel waves)
+
+**Citation:** Bakker, B. N., Lelkes, Y. & Malka, A. 2021. "Reconsidering the Link Between Self-Reported Personality Traits and Political Preferences." *American Political Science Review* 115(4): 1482–1498.
+
+**DOI:** <https://doi.org/10.1017/S0003055421000605>
+
+**Ranking task:** GSS 2006-panel Stenner child-rearing-values ranking, three waves stacked; respondents rank five qualities 1 (most important) to 5 (least). `treat` = panel wave. Bakker et al. use only `obey` and `thnkself`; the PRD standardizes the full 5-item ranking.
+
+*Note:* an earlier 8-item forced-choice Likert experiment file was dropped (2026-07-14) because it is not ranking data (four mirror-image 1–5 Likert pairs, every row tied), leaving the GSS ranking as the sole Bakker file.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID (respondent $\times$ wave) |
+| `obey` | Integer | Rank of "to obey" (1 = most important … 5 = least) |
+| `thnkself` | Integer | Rank of "to think for oneself" (1–5) |
+| `workhard` | Integer | Rank of "to work hard" (1–5) |
+| `helpoth` | Integer | Rank of "to help others" (1–5) |
+| `popular` | Integer | Rank of "to be well liked or popular" (1–5) |
+| `ranking` | String | Compact 1–5 permutation of the five item ranks |
+| `treat` | Integer | GSS panel wave (0 = 2006, 1 = 2008, 2 = 2010 re-interview) |
+| `wave` | Integer | Panel wave (1/2/3), same information as `treat` + 1 |
+
+\newpage
+
+## Study 5: Boudreau, Elmendorf & MacKenzie (2019)
+
+**File name:** `boudreau-etal-2019-mayoral.csv`
+
+**Label:** `roadmap`
+
+**Number of obs:** 1,593
+
+**Number of items:** 11
+
+**Type:** partial (top-3 RCV)
+
+**Arms:** 5
+
+**Citation:** Boudreau, C., Elmendorf, C. S. & MacKenzie, S. A. 2019. "Racial or Spatial Voting? The Effects of Candidate Ethnicity and Ethnic Group Endorsements in Local Elections." *American Journal of Political Science* 63(1): 5–20.
+
+**DOI:** <https://doi.org/10.1111/ajps.12401>
+
+**Ranking task:** Respondents ranked up to three of the 2011 San Francisco mayoral candidates (ranked-choice ballot); ranks are recovered from the top-3 selections (choice-order inverted). Unranked candidates are `NA`.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `adachi`, `aliotopier`, `avalos`, `chiu`, `dufty`, `hall`, `herrera`, `lee`, `rees`, `ting`, `yee` | Integer | Rank assigned to each SF mayoral candidate (1–3; unranked = `NA`) |
+| `ranking` | String | Compact top-3 rank summary |
+| `treat` | Integer | 0 = control; 1–4 = candidate-ethnicity / ethnic-endorsement information arms |
+| `race` | Integer | Respondent race/ethnicity (coded) |
+| `gender` | Integer | Respondent gender (coded) |
+| `party` | Integer | Party identification (coded) |
+| `age` | Integer | Age (coded) |
+| `educ` | Integer | Education (coded) |
+| `income` | Integer | Household income (coded) |
+| `ideo` | Integer | Ideology (coded) |
+| `interest` | Integer | Political interest (coded) |
+| `retro` | Integer | Retrospective evaluation (coded) |
+
+\newpage
+
+## Study 6: Boudreau, MacKenzie & Simmons (2019)
+
+**Number of items:** 7
+
+**Type:** full
+
+**Arms:** 3
+
+**Citation:** Boudreau, C., MacKenzie, S. A. & Simmons, D. J. 2019. "Police Violence and Public Perceptions: An Experimental Study of How Information and Endorsements Affect Support for Law Enforcement." *The Journal of Politics* 81(3): 1101–1110.
+
+**DOI:** <https://doi.org/10.1086/703540>
+
+**Ranking task:** Full 1–7 blame ranking of officials/actors in an information-framing experiment about the 2018 Stephon Clark shooting (Sacramento). One parent file plus two pairwise splits.
+
+| File | Comparison | N |
+|:----------------------------------|:------------------------------------------|:----|
+| `boudreau-etal-2019-police.csv` | Full 3-arm design (control / pattern / reform) | 2,758 |
+| `boudreau-etal-2019-police-pattern.csv` | control (0) vs. pattern framing (1) | 1,851 |
+| `boudreau-etal-2019-police-reform.csv` | control (0) vs. reform framing (1) | 1,855 |
+
+**Labels:** `police-pattern` and `police-reform` (the two pairwise splits). The 3-arm parent `boudreau-etal-2019-police.csv` is a derived file, not among the 46 labeled datasets.
+
+**Variables** (parent file)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `clark`, `officers`, `hahn`, `steinberg`, `schubert`, `brown`, `senators` | Integer | Rank assigned to each official/actor (1 = most to blame … 7) |
+| `ranking` | String | Compact 1–7 permutation |
+| `treat` | Integer | 0 = control; 1 = pattern framing; 2 = reform framing |
+| `county` | String | California county |
+| `partyid` | Integer | Party identification (coded) |
+| `race` | Integer | Race/ethnicity (coded) |
+| `ideo_rating` | Numeric | Ideological self-placement |
+| `education` | Integer | Education (coded) |
+| `work_for_law` | Binary | Works in law enforcement (0/1) |
+
+\newpage
+
+## Study 7: Corstange (2022) — Mass Sectarianism
+
+**Number of items:** 6
+
+**Type:** partial (top-3)
+
+**Arms:** 4
+
+**Citation:** Corstange, D. 2022. "Mass Dissimulation in the Syrian Civil War." *The Journal of Politics* 84(3): 1469–1481.
+
+**DOI:** <https://doi.org/10.1086/717086>
+
+**Ranking task:** Top-3 sympathy ranking of Syrian civil-war factions, elicited in two survey waves of displaced Syrians. Unranked factions are `NA`.
+
+| File                        | Wave       | N     | Arms |
+|:----------------------------|:-----------|:------|:-----|
+| `corstange-2022-sy2015.csv` | Syria 2015 | 2,000 | 4    |
+| `corstange-2022-sy2017.csv` | Syria 2017 | 2,000 | 4    |
+
+**Labels:** `syria-2015` and `syria-2017` (one per wave).
+
+**Variables** (common schema; questionnaire numbering differs slightly by wave)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `freesyrianarmy`, `syriangovernment`, `syrianislamistgroups`, `foreignislamistgroups`, `kurdishgroups`, `hizbalah` | Integer | Rank assigned to each faction by sympathy (top-3; unranked = `NA`) |
+| `ranking` | String | Compact top-3 summary |
+| `treat` | Integer | 0 = control; 1–3 = framing arms |
+| `mohfz` / `mohafaza` | Integer | Governorate code |
+| `caza` | Integer | District code |
+| `q5`–`q51z` | Numeric | Original questionnaire items (demographics and attitudes); numbering differs by wave — see source questionnaire |
+
+\newpage
+
+## Study 8: Corstange & York (2018)
+
+**File name:** `corstange-york-2018.csv`
+
+**Label:** `sectarian`
+
+**Number of obs:** 2,000
+
+**Number of items:** 6
+
+**Type:** partial (top-3)
+
+**Arms:** 8
+
+**Citation:** Corstange, D. & York, E. A. 2018. "Sectarian Framing in the Syrian Civil War." *American Journal of Political Science* 62(2): 441–455.
+
+**DOI:** <https://doi.org/10.1111/ajps.12348>
+
+**Ranking task:** Top-3 sympathy ranking of the same six Syrian factions as Study 7, from a sectarian-framing experiment. Unranked factions are `NA`.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `freesyrianarmy`, `syriangovernment`, `syrianislamistgroups`, `foreignislamistgroups`, `kurdishgroups`, `hizbalah` | Integer | Rank assigned to each faction by sympathy (top-3; unranked = `NA`) |
+| `ranking` | String | Compact top-3 summary |
+| `treat` | Integer | 0 = control; 1 = sect; 2 = democracy; 3 = secular; 4 = foreign; 5 = sect-vs-dem; 6 = sect-vs-secular; 7 = sect-vs-foreign (8-arm collapse of 12 raw conditions) |
+| `age` | Integer | Age |
+| `female` | Binary | 1 = female, 0 = otherwise |
+
+\newpage
+
+## Study 9: Costa (2021)
+
+**File name:** `costa-2020.csv`
+
+**Label:** `ideology`
+
+**Number of obs:** 3,030
+
+**Number of items:** 10
+
+**Type:** partial
+
+**Arms:** 9
+
+**Citation:** Costa, M. 2021. "Ideology, Not Affect: What Americans Want from Political Representation." *American Journal of Political Science* 65(2): 342–358.
+
+**DOI:** <https://doi.org/10.1111/ajps.12571>
+
+**Ranking task:** Respondents ranked ten policy issues; the data record the top-1 and 3rd-place positions (partial), with the remaining positions `NA`. `treat` is a $3\times3$ factorial.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `nationalsecurity`, `healthcare`, `education`, `jobs`, `crime`, `immigration`, `drugaddiction`, `socialsecurity`, `terrorism`, `environment` | Integer | Rank of each policy issue (partial: top-1 and 3rd-place recorded; others `NA`) |
+| `ranking` | String | Compact partial-rank summary |
+| `treat` | Integer | 0–8, a $3\times3$ factorial (see `issue`, `quotecondition`, `issuecondition`) |
+| `issue` | String | Issue condition label |
+| `quotecondition` | String | Quote-condition label |
+| `issuecondition` | String | Issue-condition label |
+| `pid` | String | Party identification |
+| `ideo` | String | Ideology |
+| `gender` | String | Gender |
+| `age` | String | Age band |
+| `race` | String | Race/ethnicity |
+
+\newpage
+
+## Study 10: Dietrich (2016)
+
+**File name:** `dietrich-2016.csv`
+
+**Label:** `aid`
+
+**Number of obs:** 222
+
+**Number of items:** 5
+
+**Type:** partial
+
+**Arms:** 3
+
+**Citation:** Dietrich, S. 2016. "Donor Political Economies and the Pursuit of Aid Effectiveness." *International Organization* 70(1): 65–102.
+
+**DOI:** <https://doi.org/10.1017/S0020818315000302>
+
+**Ranking task:** Respondents ranked aid-delivery channels; only a subset of positions is recorded (partial), with other item columns `NA`. There is no traditional control arm, so `treat` is not 0-indexed (documented exception).
+
+*Note:* the standardized file name (`dietrich-2016.csv`) carries a spelling of the author's name that differs from the published "Dietrich."
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `recipientgovernment` | Integer | Rank of the recipient government as an aid channel |
+| `internationalorganization`, `internationalngos`, `localngos`, `privatesector` | Integer | Rank of each remaining aid channel (not fully recorded in released data; `NA`) |
+| `ranking` | String | Compact partial-rank summary |
+| `treat` | Integer | 1/2/3 — three recipient/question conditions (no control arm; not 0-indexed) |
+| `pe` | Numeric | Political-efficacy covariate |
+
+\newpage
+
+## Study 11: Doshi, Kelley & Simmons (2019)
+
+**File name:** `doshi-etal-2019.csv`
+
+**Label:** `edb-rank`
+
+**Number of obs:** 10
+
+**Number of items:** 189
+
+**Type:** partial
+
+**Arms:** 1
+
+**Citation:** Doshi, R., Kelley, J. G. & Simmons, B. A. 2019. "The Power of Ranking: The Ease of Doing Business Indicator and Global Regulatory Behavior." *International Organization* 73(3): 611–643.
+
+**DOI:** <https://doi.org/10.1017/S0020818319000158>
+
+**Ranking task:** Institutional country-year panel of the World Bank's Ease of Doing Business rank. Each row is a year (2005–2014); each column is one of 189 economies; the cell is that economy's rank in that year (1 = best regulatory environment). Observational — no experimental contrast.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID (one row per year) |
+| *economy columns* | Integer | Rank of each economy in that year (1 = highest EDB rank … 189); `NA` if economy not ranked that year |
+| `ranking` | String | `NA` by design — the multi-digit ranks (up to 189) exceed the compact single-character-per-position format |
+| `treat` | Integer | 0 for all rows (observational) |
+| `year` | Integer | Calendar year (2005 … 2014) |
+
+\newpage
+
+## Study 12: Egan (2014)
+
+**File name:** `egan-2014.csv`
+
+**Label:** `something`
+
+**Number of obs:** 9,855
+
+**Number of items:** 3
+
+**Type:** full
+
+**Arms:** 2
+
+**Citation:** Egan, P. J. 2014. "'Do Something' Politics and Double-Peaked Policy Preferences." *The Journal of Politics* 76(2): 333–349.
+
+**DOI:** <https://doi.org/10.1017/S0022381613001527>
+
+**Ranking task:** Respondents ranked three policy options (leftist / rightist / status quo) 1–3. Rows pool three CCES waves (2010/2011/2012); for the 2011 and 2012 waves the rankings are observational and `treat = 0`.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `leftist` | Integer | Rank of the leftist policy option (1–3) |
+| `rightist` | Integer | Rank of the rightist policy option (1–3) |
+| `quo` | Integer | Rank of the status-quo option (1–3) |
+| `ranking` | String | Compact 1–3 permutation |
+| `treat` | Integer | 0/1 ("do something" framing; `0` for all 2011/2012 observational rows) |
+| `wave` | Integer | CCES wave (2010/2011/2012) |
+| `issue` | String | Policy-issue label within the wave |
+
+\newpage
+
+## Study 13: Fang & Li (2020)
+
+**File name:** `fang-li-2020.csv`
+
+**Label:** `dispute`
+
+**Number of obs:** 2,160
+
+**Number of items:** 7
+
+**Type:** marginal
+
+**Arms:** 16
+
+**Citation:** Fang, S. & Li, X. 2020. "Historical Ownership and Territorial Disputes." *The Journal of Politics* 82(1): 345–360.
+
+**DOI:** <https://doi.org/10.1086/706047>
+
+**Ranking task:** A single marginal rank per row (1–7) elicited under a factorial design; only the `defense` item's rank is populated, with the other six item columns `NA`.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `defense` | Integer | Marginal rank (1–7) of the defense item |
+| `economicdevelopment`, `socialstability`, `democracy`, `corruption`, `incomeinequality`, `environment` | Integer | Other policy items (not recorded; `NA`) |
+| `ranking` | String | Compact marginal-rank summary |
+| `treat` | Integer | 0–15, a 16-arm factorial (see `historical`, `powerful`, `valuable`, `island`) |
+| `defense_topissue` | Binary | 1 = respondent listed national defense as their top national issue (paper-supplied covariate; renamed from raw `defense` to avoid collision with the item column) |
+| `historical`, `powerful`, `valuable`, `island` | Integer | Factorial treatment-factor indicators |
+| `age`, `income`, `han`, `male`, `eastern`, `central`, `rural`, `college`, `soe`, `ccp`, `socialstatus`, `news` | Numeric | Respondent demographics and background covariates |
+
+\newpage
+
+## Study 14: Fielding (2018)
+
+**File name:** `fielding-2018.csv`
+
+**Label:** `sentiment`
+
+**Number of obs:** 5,277
+
+**Number of items:** 7
+
+**Type:** partial
+
+**Arms:** 1
+
+**Citation:** Fielding, D. 2018. "Traditions of Tolerance: The Long-Run Persistence of Regional Variation in Attitudes towards English Immigrants." *British Journal of Political Science* 48(1): 167–188.
+
+**DOI:** <https://doi.org/10.1017/S0007123415000575>
+
+**Ranking task:** A BES 2010 imaginary-AV ballot in which respondents ranked seven parties. Fielding's reverse-coded 0–6 ordinals are converted to PRD rank positions (rank = 7 - value; 0 = 7th/unranked maps to `NA`). Only the UKIP and BNP positions are in the extract; the other five parties' ranks are `NA`. Rows with no observed rank were dropped, leaving 5,277. Observational (`treat = 0`); `archatown` is a historical-geographic covariate, not an experimental treatment.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `conservative`, `labour`, `liberal_democrat`, `green`, `respect` | Integer | Ranks of the remaining five parties (not in the extract; `NA`) |
+| `ukip` | Integer | Rank of UKIP (1 = top … 6; `NA` if 7th/unranked) |
+| `bnp` | Integer | Rank of the BNP (1–6; `NA` if 7th/unranked) |
+| `ranking` | String | Compact partial-rank summary |
+| `treat` | Integer | 0 (observational) |
+| `seat` | String | UK parliamentary constituency |
+| `region` | Integer | Region code |
+| `england-not-london` | Integer | Indicator for England outside London |
+| `archatown` | Binary | 1 = respondent's constituency contains a medieval "archa" town (Jewish/Christian contract chest, 12th–13th century) |
+| `if-kids`, `if-beneficiary`, `if-graduate`, `if-low-quals`, `if-widowed`, `if-separated`, `if-divorced`, `if-single`, `if-female`, `if-religious` | Binary | Respondent demographic indicators |
+| `age` | Integer | Age |
+
+\newpage
+
+## Study 15: Flavin & Hartney (2017)
+
+**File name:** `flavin-hartney-2017.csv`
+
+**Label:** `education`
+
+**Number of obs:** 320
+
+**Number of items:** 5
+
+**Type:** full
+
+**Arms:** 2
+
+**Citation:** Flavin, P. & Hartney, M. T. 2017. "Racial Inequality in Democratic Accountability: Evidence from Retrospective Voting in Local Elections." *American Journal of Political Science* 61(3): 684–697.
+
+**DOI:** <https://doi.org/10.1111/ajps.12286>
+
+**Ranking task:** Local school-board members ranked five education issues by urgency (full 1–5).
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `budgetfunding`, `teacherquality`, `learninggains`, `achievementgaps`, `commoncore` | Integer | Rank of each education issue by urgency (1 = most urgent … 5) |
+| `ranking` | String | Compact 1–5 permutation |
+| `treat` | Integer | 0/1 (15 rows have missing `treat`) |
+| `teacher` | Binary | Respondent is a teacher / teacher-affiliated |
+| `avghispgap` | Numeric | District average Hispanic–white achievement gap |
+| `avgblkgap` | Numeric | District average Black–white achievement gap |
+
+\newpage
+
+## Study 16: Haas & Lindstam (2023)
+
+**Number of items:** 3
+
+**Type:** full
+
+**Arms:** 3
+
+**Citation:** Haas, N. & Lindstam, E. 2023. "My History or Our History? Historical Revisionism and Entitlement to Lead." *American Political Science Review* 118(4): 1778–1802.
+
+**DOI:** <https://doi.org/10.1017/S000305542300117X>
+
+**Ranking task:** Full 1–3 leadership ranking, from a real-money group decision game. Each Hindu respondent ranks the three members of their (Hindu-majority) group from most ideal (1) to least ideal (3) as group leader: themselves (`self`, a Hindu member), another Hindu member (`hindu`), and a Muslim member (`muslim`). The raw file stores only the two partners' positions as a reverse-coded "demand" score (3 = ranked first); the respondent's own position is the remaining rank, and all scores are converted to the PRD convention (1 = most ideal). Muslim respondents (who face the mirror-image task) are present in the raw file but **removed** for now; only Hindu respondents who completed the ranking are standardized. One parent file plus two pairwise splits.
+
+| File | Comparison | N |
+|:----------------------------------|:------------------------------------------|:----|
+| `haas-lindstam-2023.csv` | Full 3-arm design (neutral / exclusive / inclusive) | 367 |
+| `haas-lindstam-2023-inclusive.csv` | neutral (0) vs. inclusive (1) | 257 |
+| `haas-lindstam-2023-exclusive.csv` | neutral (0) vs. exclusive (1) | 239 |
+
+**Labels:** `history-inclusive` and `history-exclusive` (the two pairwise splits). The 3-arm parent `haas-lindstam-2023.csv` is a derived file, not among the 46 labeled datasets.
+
+**Variables** (parent file)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `self`, `hindu`, `muslim` | Integer | Rank assigned to each group member as ideal leader (1 = most ideal … 3 = least ideal): `self` = the Hindu respondent, `hindu` = another Hindu member, `muslim` = a Muslim member |
+| `ranking` | String | Compact 1–3 permutation |
+| `treat` | Integer | 0 = neutral history; 1 = exclusive history; 2 = inclusive history |
+| `gender`, `age`, `state`, `city`, `urbanrural`, `castecategory`, `caste`, `schooltype`, `education`, `state_sec`, `year_grad`, `educationhigh`, `interest_pol` | Numeric | Respondent demographics and background (coded) |
+| `round`, `comp`, `comp2` | Numeric | Group-game design variables |
+
+\newpage
+
+## Study 17: Jacoby (2014)
+
+**File name:** `jacoby-2014.csv`
+
+**Label:** `values`
+
+**Number of obs:** 775
+
+**Number of items:** 7
+
+**Type:** full
+
+**Arms:** 1
+
+**Citation:** Jacoby, W. G. 2014. "Is There a Culture War? Conflicting Value Structures in American Public Opinion." *American Political Science Review* 108(4): 754–771.
+
+**DOI:** <https://doi.org/10.1017/S0003055414000380>
+
+**Ranking task:** Respondents produced a full 1–7 ranking of political values by sequential elimination. Observational (`treat = 0`).
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `freedom`, `equality`, `economicsecurity`, `morality`, `individualism`, `socialorder`, `patriotism` | Integer | Rank of each political value (1 = most important … 7) |
+| `ranking` | String | Compact 1–7 permutation |
+| `treat` | Integer | `0` (observational) |
+| `gender` | Integer | Gender (coded) |
+| `race` | Integer | Race/ethnicity (coded) |
+| `educ` | Integer | Education (coded) |
+| `pid3` | Integer | Party identification, 3-category |
+| `ideo5` | Integer | Ideology, 5-category |
+| `inputstate` | Integer | State of residence (code) |
+
+\newpage
+
+## Study 18: Krupnikov & Levine (2019)
+
+**Number of items:** 6
+
+**Type:** partial (no full rankings in the released data)
+
+**Arms:** 5
+
+**Citation:** Krupnikov, Y. & Levine, A. S. 2019. "Political Issues, Evidence, and Citizen Engagement: The Case of Unequal Access to Affordable Health Care." *The Journal of Politics* 81(2): 385–398.
+
+**DOI:** <https://doi.org/10.1086/701722>
+
+**Ranking task:** Respondents ranked six policy issues by importance, but the released data record only the ranks of inequality (`ineq`) and health care (`health`); the other four issues are `NA` for every respondent. No row is a complete 1–6 ranking, so this study contributes only partial rankings. One parent file plus four pairwise splits (control vs. each evidence format).
+
+| File | Comparison | N |
+|:----------------------------------|:------------------------------------------|:----|
+| `krupnikov-levine-2019.csv` | Full 5-arm design | 845 |
+| `krupnikov-levine-2019-humaninterest.csv` | control (0) vs. human-interest story (1) | 319 |
+| `krupnikov-levine-2019-statspct.csv` | control (0) vs. statistics as percentages (1) | 321 |
+| `krupnikov-levine-2019-statsn.csv` | control (0) vs. statistics as counts N (1) | 323 |
+| `krupnikov-levine-2019-statsndenom.csv` | control (0) vs. statistics as N with denominator (1) | 317 |
+
+**Labels:** `issue-human` (human-interest story), `issue-stats` (statistics as percentages), `issue-counts` (statistics as counts N), and `issue-denom` (statistics as N with denominator). The 5-arm parent `krupnikov-levine-2019.csv` is a derived file, not among the 46 labeled datasets.
+
+**Variables** (parent file)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `ineq`, `health` | Integer | Rank of the issue (recorded for all respondents) |
+| `federaldebt`, `unemployment`, `immigration`, `ethics` | Integer | Rank of the issue (not recorded in released data; `NA` throughout) |
+| `ranking` | String | Compact partial-rank summary |
+| `treat` | Integer | 0 = control; 1 = human-interest; 2 = stats %; 3 = stats N; 4 = stats N + denominator (42 rows missing `treat`) |
+| `health_rank1` | Binary | Indicator that health care was ranked first |
+| `import`, `personal`, `value`, `suffer`, `happy`, `healthexpenses` | Numeric | Attitudinal covariates |
+| `male`, `female`, `income`, `education`, `nonwhite`, `partyid`, `dem_rep`, `age` | Numeric | Respondent demographics |
+
+\newpage
+
+## Study 19: Lin-Greenberg (2023)
+
+**File name:** `lingreenberg-2023.csv`
+
+**Label:** `escalation`
+
+**Number of obs:** 206
+
+**Number of items:** 8
+
+**Type:** full
+
+**Arms:** 3
+
+**Citation:** Lin-Greenberg, E. 2023. "Evaluating Escalation: Conceptualizing Escalation in an Era of Emerging Military Technologies." *The Journal of Politics* 85(3): 1151–1166.
+
+**DOI:** <https://doi.org/10.1086/723974>
+
+**Ranking task:** Respondents (foreign-policy experts) ranked eight military actions by escalatory level (full 1–8; 1 = most escalatory).
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `sofraid`, `sofraidonship`, `dronestrike`, `bomberattack`, `missilestrike`, `cyberattack`, `supporttoproxies`, `groundattack` | Integer | Rank of each military action (1–8; 1 = most escalatory) |
+| `ranking` | String | Compact 1–8 permutation |
+| `treat` | Integer | 0/1/2 — scenario arms |
+| `gender`, `age`, `veteran`, `government`, `current_affiliation`, `political_id` | Numeric | Respondent background covariates |
+| `current_affiliation_4_text` | String | Free-text affiliation (where "other" selected) |
+
+\newpage
+
+## Study 20: Malhotra & Kuo (2008)
+
+**Number of items:** 7
+
+**Type:** full
+
+**Arms:** 4
+
+**Citation:** Malhotra, N. & Kuo, A. G. 2008. "Attributing Blame: The Public's Response to Hurricane Katrina." *The Journal of Politics* 70(1): 120–135.
+
+**DOI:** <https://doi.org/10.1017/S0022381607080097>
+
+**Ranking task:** Full 1–7 blame ranking of Hurricane Katrina officials, from a cue-condition experiment. One parent file plus three pairwise splits.
+
+| File                           | Comparison                         | N   |
+|:-------------------------------|:-----------------------------------|:----|
+| `malhotra-kuo-2008.csv`        | Full 4-arm design                  | 397 |
+| `malhotra-kuo-2008-office.csv` | control (0) vs. +office cue (1)    | 204 |
+| `malhotra-kuo-2008-party.csv`  | control (0) vs. +party cue (1)     | 207 |
+| `malhotra-kuo-2008-both.csv`   | control (0) vs. +office +party (1) | 200 |
+
+**Labels:** `blame-office`, `blame-party`, and `blame-both` (the three pairwise splits). The 4-arm parent `malhotra-kuo-2008.csv` is a derived file, not among the 46 labeled datasets.
+
+**Variables** (parent file)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `blanco`, `brown`, `bush`, `chertoff`, `landrieu`, `nagin`, `vitter` | Integer | Rank assigned to each official (1 = most to blame … 7) |
+| `ranking` | String | Compact 1–7 permutation |
+| `treat` | Integer | 0 = names only; 1 = +office cue; 2 = +party cue; 3 = +office +party |
+| `form` | Integer | Questionnaire form/version |
+| `female` | Binary | 1 = female |
+| `age` | Integer | Age |
+| `educ` | Integer | Education (coded) |
+| `ideology` | Integer | Ideology (coded) |
+| `partyid3` | Integer | Party identification, 3-category |
+
+\newpage
+
+## Study 21: McCauley & Posner (2019)
+
+**File name:** `mccauley-posner-2019.csv`
+
+**Label:** `religion`
+
+**Number of obs:** 197
+
+**Number of items:** 6
+
+**Type:** partial
+
+**Arms:** 2
+
+**Citation:** McCauley, J. F. & Posner, D. N. 2019. "The Political Sources of Religious Identification: Evidence from the Burkina Faso–Côte d'Ivoire Border." *British Journal of Political Science* 49(2): 421–441.
+
+**DOI:** <https://doi.org/10.1017/S0007123416000594>
+
+**Ranking task:** Respondents identified their most/second-most important identities; stored as top-1/top-2 indicators across six identity categories.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `nationality`, `religion`, `ethnicity`, `occupation`, `gender`, `other` | Integer | Rank/indicator of each identity (top-1/top-2; unranked = `NA`) |
+| `ranking` | String | Compact partial-rank summary |
+| `treat` | Integer | 0/1 (border/country context) |
+| `village`, `country`, `country93`, `countryborn` | String | Geographic identifiers |
+| `urban`, `male`, `age1827`, `age2845`, `age46+`, `resident`, `married`, `education` | Mixed | Demographic covariates |
+| migration block (`birthvillage`, `migclose`, `migwin`, `migbfci`, `migother`, `yearsatsite`, `post99migrant`, `cotetil2000`, `cote1993`, `coteborn`) | Mixed | Migration-history variables |
+| ethnicity block (`lobi`, `gouin`, `mossi`, `senoufo`, `dioula`, `other ethnicity`) | Binary | Ethnic-group indicators |
+| religion block (`muslim`, `christian`, `catholic`, `protestant`, `traditional relig`, `no relig`) | Binary | Religious-affiliation indicators |
+| solidarity block (`sol`, `highsol`, `medsol`, `lowsol`) | Mixed | Cross-border solidarity measures |
+
+\newpage
+
+## Study 22: McMurry (2022)
+
+**File name:** `mcmurry-2022.csv`
+
+**Label:** `phillipines`
+
+**Number of obs:** 720
+
+**Number of items:** 4
+
+**Type:** full
+
+**Arms:** 3
+
+**Citation:** McMurry, N. 2022. "From Recognition to Integration: Indigenous Autonomy, State Authority, and National Identity in the Philippines." *American Political Science Review* 116(2): 547–563.
+
+**DOI:** <https://doi.org/10.1017/S0003055421001039>
+
+**Ranking task:** Respondents produced a full 1–4 ranking of identity categories.
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `tribe`, `nationality`, `religion`, `gender` | Integer | Rank of each identity (1 = most important … 4) |
+| `ranking` | String | Compact 1–4 permutation |
+| `treat` | Integer | 0 = control; 1 = identity treatment; 2 = material treatment |
+| `age` | Integer | Age |
+| `female` | Binary | 1 = female |
+| `completed_elementary` | Binary | Completed elementary education |
+| `completed_hs` | Binary | Completed high school |
+| `catholic` | Binary | Catholic |
+| `evangelical` | Binary | Evangelical |
+
+\newpage
+
+## Study 23: Nair & Sambanis (2019)
+
+**Number of items:** 4
+
+**Type:** partial (marginal in released data)
+
+**Arms:** 5
+
+**Citation:** Nair, G. & Sambanis, N. 2019. "Violence Exposure and Ethnic Identification: Evidence from Kashmir." *International Organization* 73(2): 329–363.
+
+**DOI:** <https://doi.org/10.1017/S0020818318000498>
+
+**Ranking task:** Identity ranking in which only the Indian-identity rank is in the public data; the other three items are `NA` (marginal within a partial design). One parent file plus four pairwise splits (control vs. each prime).
+
+| File | Comparison | N |
+|:----------------------------------|:------------------------------------------|:----|
+| `nair-sambanis-2019.csv` | Full 5-arm design | 2,522 |
+| `nair-sambanis-2019-protest.csv` | control (0) vs. protest prime (1) | 981 |
+| `nair-sambanis-2019-growth.csv` | control (0) vs. economic-growth prime (1) | 989 |
+| `nair-sambanis-2019-army.csv` | control (0) vs. army prime (1) | 1,032 |
+| `nair-sambanis-2019-map.csv` | control (0) vs. map prime (1) | 1,026 |
+
+**Labels:** `kashmir-protest`, `kashmir-economic` (economic-growth prime), `kashmir-army`, and `kashmir-map` (the four pairwise splits). The 5-arm parent `nair-sambanis-2019.csv` is a derived file, not among the 46 labeled datasets.
+
+**Variables** (parent file)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `indian` | Integer | Marginal rank of Indian identity |
+| `kashmiri`, `religion`, `occupation` | Integer | Ranks of the other identities (not recorded; `NA`) |
+| `ranking` | String | Compact marginal-rank summary |
+| `treat` | Integer | 0 = control; 1 = protest; 2 = economic growth; 3 = army; 4 = map |
+| `age` and age-band indicators (`age_18_27`, `age_28_49`, `age_50_over`, `median_age`) | Numeric | Age variables |
+| `gender`, `gender_female` | Mixed | Gender |
+| education block (`education`, `education_class12`, `education_cat_*`) | Mixed | Education variables |
+| religion block (`religion_sunni`, `religion_shia`, `religion_sikh`, `religion_hindu`) | Binary | Religious-affiliation indicators |
+| income block (`main_earner`, `monthly_hhincome`, `hhincome_cat_*`) | Mixed | Household-income variables |
+
+\newpage
+
+## Study 24: Niemeyer et al. (2024)
+
+> **Data access note.** The Harvard Dataverse terms for this study prohibit redistribution of the raw data outside of the Harvard Dataverse. The PRD therefore does not ship the raw file or the standardized CSV. The `R/Standardize_Niemeyeretal2024.R` script is retained and reproduces `political-rankings/niemeyer-etal-2024.csv` locally after a user downloads `Niemeyeretal2024.xlsx` from the paper's Dataverse replication record (linked from <https://doi.org/10.1017/S0003055423000023>) to `raw/`. The remainder of this entry describes the standardized file as it would be produced.
+
+**File name (produced locally):** `niemeyer-etal-2024.csv`
+
+**Label:** `deliberation`
+
+**Number of obs:** 24
+
+**Number of items:** 5
+
+**Type:** full
+
+**Arms:** 2
+
+**Citation:** Niemeyer, S., Veri, F., Dryzek, J. S. & Bächtiger, A. 2024. "How Deliberation Happens: Enabling Deliberative Reason." *American Political Science Review* 118(1): 345–362.
+
+**DOI:** <https://doi.org/10.1017/S0003055423000023>
+
+**Ranking task:** Small deliberative mini-public; participants produced a full 1–5 ranking of road-policy options pre- and post-deliberation (paired sample).
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `upgrade`, `dirtroad`, `stabalize`, `maintain`, `close` | Integer | Rank of each road-policy option (1–5) |
+| `ranking` | String | Compact 1–5 permutation |
+| `treat` | Integer | 0 = pre-deliberation; 1 = post-deliberation |
+| `gender` | Integer | Gender (coded) |
+| `education` | Integer | Education (coded) |
+| `age` | Integer | Age |
+
+\newpage
+
+## Study 25: Pradel et al. (2024)
+
+**Number of items:** 4
+
+**Type:** full
+
+**Arms:** 5
+
+**Citation:** Pradel, F., Zilinsky, J., Kosmidis, S. & Theocharis, Y. 2024. "Toxic Speech and Limited Demand for Content Moderation on Social Media." *American Political Science Review* 118(4): 1895–1912.
+
+**DOI:** <https://doi.org/10.1017/S000305542300134X>
+
+**Ranking task:** Full 1–4 ranking of speech types. One parent file plus four pairwise splits.
+
+| File | Comparison | N |
+|:----------------------------------|:------------------------------------------|:----|
+| `pradel-etal-2024.csv` | Full 5-arm design | 988 |
+| `pradel-etal-2024-uncivil.csv` | control (0) vs. uncivil (1) | 395 |
+| `pradel-etal-2024-intolerant.csv` | control (0) vs. intolerant (1) | 395 |
+| `pradel-etal-2024-threatening.csv` | control (0) vs. threatening (1) | 397 |
+| `pradel-etal-2024-groupeffect.csv` | non-group-related control (0) vs. control (1) | 395 |
+
+**Labels:** `toxic-uncivil`, `toxic-intolerant`, `toxic-threat` (threatening), and `toxic-group` (group-membership effect). The 5-arm parent `pradel-etal-2024.csv` is a derived file, not among the 46 labeled datasets.
+
+**Variables** (parent file)
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `civil`, `uncivil`, `intolerant`, `threatening` | Integer | Rank of each speech type (1–4) |
+| `ranking` | String | Compact 1–4 permutation |
+| `treat` | Integer | 0 = control; 1 = non-group-related control; 2 = uncivil; 3 = intolerant; 4 = threatening |
+| `treatment` | String | Treatment-arm label |
+| `rank1` | String | Speech type ranked first |
+| `pid`, `pid7` | String | Party identification (3- and 7-category) |
+| `gender`, `agegroup`, `racecat_anes`, `educ` | String | Demographics |
+| `anger`, `disgust` | Numeric | Emotional-response measures |
+
+\newpage
+
+## Study 26: Rathbun & Pomeroy (2022)
+
+**File name:** `rathbun-pomeroy-2022.csv`
+
+**Label:** `morality`
+
+**Number of obs:** 1,245
+
+**Number of items:** 9
+
+**Type:** partial
+
+**Arms:** 2
+
+**Citation:** Rathbun, B. C. & Pomeroy, C. 2022. "See No Evil, Speak No Evil? Morality, Evolutionary Psychology, and the Nature of International Relations." *International Organization* 76(3): 656–689.
+
+**DOI:** <https://doi.org/10.1017/S0020818321000436>
+
+**Ranking task:** Respondents ranked at least two of nine traits, so missingness is by design (partial). No control arm, so `treat` is not 0-indexed (documented exception).
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `fair`, `generous`, `honest`, `powerful`, `friendly`, `culture`, `resolved`, `organized`, `intelligent` | Integer | Rank of each trait (respondents ranked at least two; unranked = `NA`) |
+| `ranking` | String | Compact partial-rank summary |
+| `treat` | Integer | 1 = individuals; 2 = countries (two cross-cutting groups; no control arm) |
+| `condition` | String | Condition label |
+
+\newpage
+
+## Study 27: Searing, Jacoby & Tyner (2019)
+
+> **Data access note.** The Harvard Dataverse terms for this study prohibit redistribution of the raw data outside of the Harvard Dataverse. The PRD therefore does not ship the raw file or the standardized CSV. The `R/Standardize_SearingJacobyTyner2019.R` script is retained and reproduces `political-rankings/searing-etal-2019.csv` locally after a user downloads `SearingJacobyTyner2019.txt` from the paper's Dataverse replication record (linked from <https://doi.org/10.1017/S0003055418000692>) to `raw/`. The remainder of this entry describes the standardized file as it would be produced.
+
+**File name (produced locally):** `searing-etal-2019.csv`
+
+**Label:** `principles`
+
+**Number of obs:** 150
+
+**Number of items:** 9
+
+**Type:** full
+
+**Arms:** 2
+
+**Citation:** Searing, D. D., Jacoby, W. G. & Tyner, A. H. 2019. "The Endurance of Politicians' Values Over Four Decades: A Panel Study." *American Political Science Review* 113(1): 226–241.
+
+**DOI:** <https://doi.org/10.1017/S0003055418000692>
+
+**Ranking task:** British MPs produced a full 1–9 ranking of political values in a two-wave (1973/2013) panel; `treat` marks the wave. Only rows that are a valid full 1–9 permutation are retained (150 of the reshaped rows).
+
+**Variables**
+
+| Variable | Type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| `unit` | Integer | Unique observation ID |
+| `authority`, `community`, `econequality`, `freedom`, `freeenterprise`, `property`, `socialequality`, `socialhierarchy`, `unity` | Integer | Rank of each political value (1–9) |
+| `ranking` | String | Compact 1–9 permutation |
+| `treat` | Integer | Panel wave (0 = 1973; 1 = 2013) |
+| `party` | Integer | MP's party (coded) |
+
+\newpage
+
+# 5. Data Quality Notes
+
+## 5.1 Missing Values
+
+- `NA` values are expected in **partial**, **marginal**, and **indicator** files: only the elicited positions carry ranks; the rest are `NA` (or `-` in the `ranking` string). Percent-missing per file is recorded in `output/validation_table.csv`.
+- Some demographic covariates have missing data. Missing values are represented as `NA` in the CSVs.
+
+## 5.2 Data Structure Variations
+
+- **Dietrich (2016):** long format; `treat` coded 1/2/3 (no control arm).
+- **Rathbun & Pomeroy (2022):** `treat` coded 1/2 (two cross-cutting groups, no control arm); design-driven missingness (respondents rank $\geq 2$ of 9 traits).
+- **Niemeyer et al. (2024)†:** small pre/post paired deliberative sample (standardized CSV not redistributed in this repository — see Study 24 for data access instructions).
+- **Egan (2014):** three CCES waves stacked; observational rankings in the 2011/2012 waves.
+- **Most others:** wide format, one row per respondent.
+
+## 5.3 Files with Open Validation Flags
+
+All standardized files pass the validation checks; there are currently no open validation flags.
+
+## 5.4 Treatment Coding
+
+Most datasets use 0-indexed treatment variables (0 = control; 1, 2, 3 … = treatment arms). Documented exceptions with no traditional control arm are Dietrich (2016) and Rathbun & Pomeroy (2022), which use 1-indexed condition labels. A small number of files have missing `treat` for a few rows (Flavin & Hartney, Krupnikov & Levine).
+
+## 5.5 Ranking Scales
+
+- **full:** ranks 1..J with lower numbers indicating higher preference/priority/blame (study-specific direction).
+- **partial:** only the top-$m$ positions are recorded (1..m), remaining items `NA`.
+- **indicator:** 0/1 top-1 (or top-$k$) selection dummies.
+- **marginal:** a single meaningful item rank per row.
+
+Every full/partial file passes the round-trip check (rank $\rightarrow$ ordering $\rightarrow$ rank).
+
+\newpage
+
+# 6. Sampling Procedure
+
+This database is the result of a targeted, reproducible literature-review and data-acquisition process. The literature-review inventory (`doc/LitRev_RankingData.md`) retains screened papers, including those not represented in the standardized database, so that the inclusion and exclusion decisions are transparent.
+
+Table 6.1 provides the paper-level audit trail. **Yes** means that a paper passed that stage; an em dash means that it did not pass the stage or could not be assessed because the necessary data were unavailable. The study names link to the papers' DOIs. **Frame** means publication in one of the six journals during 2005--2025; **Question** means that the paper appeared to use a ranking, ordering, top-$k$, pick-then-rank, or related preference-elicitation measure; **Data** means that the relevant data or replication materials were available for review; **Eligible** means that the data passed the final data-level screen described in Section 6.5; and **In DB** means that the paper contributes one or more of the labeled datasets in Section 3. Dataset labels in the final column are taken directly from Section 3.
+
+\begingroup\scriptsize
+
+| Study | Jrnl | Frame | Question | Data | Eligible | In DB | Section 3 dataset label(s) |
+|:--------|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:--------|
+| [Jacoby (2014)](https://doi.org/10.1017/S0003055414000380) | APSR | Yes | Yes | Yes | Yes | Yes | `values` |
+| [Pradel et al. (2024)](https://doi.org/10.1017/S000305542300134X) | APSR | Yes | Yes | Yes | Yes | Yes | `toxic-group`, `toxic-intolerant`, `toxic-threat`, `toxic-uncivil` |
+| [Haas & Lindstam (2023)](https://doi.org/10.1017/S0003055423000369) | APSR | Yes | Yes | Yes | Yes | Yes | `history-exclusive`, `history-inclusive` |
+| [Niemeyer et al. (2024)](https://doi.org/10.1017/S0003055423000023) | APSR | Yes | Yes | Yes | Yes | Yes | `deliberation` † |
+| [McMurry (2022)](https://doi.org/10.1017/S0003055421001039) | APSR | Yes | Yes | Yes | Yes | Yes | `phillipines` |
+| [Bakker, Lelkes & Malka (2021)](https://doi.org/10.1017/S0003055421000605) | APSR | Yes | Yes | Yes | Yes | Yes | `parenting` |
+| [Searing, Jacoby & Tyner (2019)](https://doi.org/10.1017/S0003055418000692) | APSR | Yes | Yes | Yes | Yes | Yes | `principles` † |
+| [Hopkins & Noel (2022)](https://doi.org/10.1017/S0003055421001416) | APSR | Yes | Yes | Yes | — | — | — |
+| [Carlson & Montgomery (2017)](https://doi.org/10.1017/S0003055417000302) | APSR | Yes | Yes | Yes | — | — | — |
+| [Baker (2015)](https://doi.org/10.1017/S000305541400073X) | APSR | Yes | Yes | — | — | — | — |
+| [Fox & Lawless (2014)](https://doi.org/10.1017/S0003055414000227) | APSR | Yes | Yes | — | — | — | — |
+| [McCauley (2014)](https://doi.org/10.1017/S0003055414000410) | APSR | Yes | Yes | — | — | — | — |
+| [Lindsey & Koos (2024)](https://doi.org/10.1017/S000305542400042X) | APSR | Yes | Yes | Yes | — | — | — |
+| [Costa (2020)](https://doi.org/10.1111/ajps.12571) | AJPS | Yes | Yes | Yes | Yes | Yes | `ideology` |
+| [Corstange & York (2018)](https://doi.org/10.1111/ajps.12348) | AJPS | Yes | Yes | Yes | Yes | Yes | `sectarian` |
+| [Flavin & Hartney (2016)](https://doi.org/10.1111/ajps.12286) | AJPS | Yes | Yes | Yes | Yes | Yes | `education` |
+| [Boudreau, Elmendorf & MacKenzie (2018)](https://doi.org/10.1111/ajps.12401) | AJPS | Yes | Yes | Yes | Yes | Yes | `roadmap` |
+| [Gottlieb (2024)](https://doi.org/10.1111/ajps.12746) | AJPS | Yes | Yes | Yes | Yes | — | — |
+| [Hanretty, Lauderdale & Vivyan (2020)](https://doi.org/10.1111/ajps.12470) | AJPS | Yes | Yes | Yes | — | — | — |
+| [Lauderdale & Blumenau (2026)](https://doi.org/10.1111/ajps.12957) | AJPS | — | Yes | Yes | — | — | — |
+| [Blumenau & Lauderdale (2024)](https://doi.org/10.1111/ajps.12703) | AJPS | Yes | Yes | Yes | — | — | — |
+| [Benoit, Munger & Spirling (2019)](https://doi.org/10.1111/ajps.12423) | AJPS | Yes | Yes | Yes | — | — | — |
+| [Friedman (2019)](https://doi.org/10.1111/ajps.12400) | AJPS | Yes | Yes | Yes | — | — | — |
+| [Brader, Valentino & Suhay (2008)](https://doi.org/10.1111/j.1540-5907.2008.00353.x) | AJPS | Yes | Yes | — | — | — | — |
+| [Jacoby (2006)](https://doi.org/10.1111/j.1540-5907.2006.00211.x) | AJPS | Yes | Yes | — | — | — | — |
+| [Flavin & Hartney (2015)](https://doi.org/10.1111/ajps.12163) | AJPS | Yes | Yes | Yes | — | — | — |
+| [Lin-Greenberg (2023)](https://doi.org/10.1086/723974) | JoP | Yes | Yes | Yes | Yes | Yes | `escalation` |
+| [Corstange (2022)](https://doi.org/10.1086/717086) | JoP | Yes | Yes | Yes | Yes | Yes | `syria-2015`, `syria-2017` |
+| [Fang & Li (2020)](https://doi.org/10.1086/706047) | JoP | Yes | Yes | Yes | Yes | Yes | `dispute` |
+| [Boudreau, MacKenzie & Simmons (2019)](https://doi.org/10.1086/703540) | JoP | Yes | Yes | Yes | Yes | Yes | `police-pattern`, `police-reform` |
+| [Krupnikov & Levine (2019)](https://doi.org/10.1086/701722) | JoP | Yes | Yes | Yes | Yes | Yes | `issue-counts`, `issue-denom`, `issue-human`, `issue-stats` |
+| [Andersen & Moynihan (2016)](https://doi.org/10.1086/686029) | JoP | Yes | Yes | Yes | Yes | Yes | `goals` |
+| [Malhotra & Kuo (2008)](https://doi.org/10.1017/S0022381607071794) | JoP | Yes | Yes | Yes | Yes | Yes | `blame-both`, `blame-office`, `blame-party` |
+| [Egan (2014)](https://doi.org/10.1017/S0022381613001527) | JoP | Yes | Yes | Yes | Yes | Yes | `something` |
+| [Park (2021)](https://doi.org/10.1086/709147) | JoP | Yes | Yes | Yes | — | — | — |
+| [Hopkins, Kaiser & Perez (2023)](https://doi.org/10.1086/724964) | JoP | Yes | Yes | Yes | — | — | — |
+| [Lelkes & Westwood (2017)](https://doi.org/10.1086/688223) | JoP | Yes | Yes | Yes | — | — | — |
+| [Myers (2017)](https://doi.org/10.1086/690304) | JoP | Yes | Yes | Yes | — | — | — |
+| [Merkley et al. (2019)](https://doi.org/10.1086/702947) | JoP | Yes | Yes | Yes | — | — | — |
+| [Szakonyi (2021)](https://doi.org/10.1086/709297) | JoP | Yes | Yes | Yes | — | — | — |
+| [Driscoll & Maliniak (2016)](https://doi.org/10.1086/683340) | JoP | Yes | — | Yes | — | — | — |
+| [List et al. (2013)](https://doi.org/10.1017/S0022381612000886) | JoP | Yes | Yes | — | — | — | — |
+| [Malhotra & Margalit (2014)](https://doi.org/10.1017/S0022381614000577) | JoP | Yes | Yes | — | — | — | — |
+| [Kalandrakis (2022)](https://doi.org/10.1086/720309) | JoP | Yes | Yes | Yes | — | — | — |
+| [McCauley & Posner (2019)](https://doi.org/10.1017/S0007123416000594) | BJPS | Yes | Yes | Yes | Yes | Yes | `religion` |
+| [Fielding (2018)](https://doi.org/10.1017/S0007123416000178) | BJPS | Yes | Yes | Yes | Yes | Yes | `sentiment` |
+| [Pedersen (2025)](https://doi.org/10.1017/S0007123425101245) | BJPS | Yes | Yes | Yes | — | — | — |
+| [Gerber et al. (2016)](https://doi.org/10.1017/S0007123414000271) | BJPS | Yes | Yes | — | — | — | — |
+| [Klüver & Spoon (2016)](https://doi.org/10.1017/S0007123414000313) | BJPS | Yes | Yes | — | — | — | — |
+| [Rathbun & Pomeroy (2022)](https://doi.org/10.1017/S0020818321000436) | IO | Yes | Yes | Yes | Yes | Yes | `morality` |
+| [Nair & Sambanis (2019)](https://doi.org/10.1017/S0020818318000498) | IO | Yes | Yes | Yes | Yes | Yes | `kashmir-army`, `kashmir-economic`, `kashmir-map`, `kashmir-protest` |
+| [Doshi, Kelley & Simmons (2019)](https://doi.org/10.1017/S0020818319000158) | IO | Yes | Yes | Yes | Yes | Yes | `indicator` |
+| [Dietrich (2016)](https://doi.org/10.1017/S0020818315000302) | IO | Yes | Yes | Yes | Yes | Yes | `aid` |
+| [Atsusaka & Kim (2025)](https://doi.org/10.1017/pan.2024.27) | PA | Yes | Yes | Yes | Yes | Yes | `identity` |
+| [Atsusaka (2025)](https://doi.org/10.1017/pan.2024.9) | PA | Yes | Yes | Yes | Yes | Yes | `house-2022`, `house-2022-partial`, `senate-2022`, `senate-2022-partial`, `oakland-2022`, `oakland-2022-partial` |
+| [Williams, Baltz & Stewart III (2024)](https://doi.org/10.1017/pan.2024.4) | PA | Yes | Yes | — | — | — | — |
+| [Horiuchi, Smith & Yamamoto (2018)](https://doi.org/10.1017/pan.2018.2) | PA | Yes | Yes | Yes | — | — | — |
+
+\endgroup
+
+† Data not redistributed in this repository due to Harvard Dataverse restrictions; the `R/Standardize_*.R` script produces the file after the user downloads the raw data from the paper's Dataverse replication record. See Study 24 (Niemeyer) and Study 27 (Searing) for details.
+
+## 6.1 Sampling Frame and Target Population
+
+The target population is published political-science research that collected respondent-level preference-ordering data in a defined set of leading general-interest, international-relations, and methods journals between 2005 and 2025. The sampling frame comprises articles in the six selected journals during that period: *American Political Science Review* (APSR), *American Journal of Political Science* (AJPS), *The Journal of Politics* (JoP), *British Journal of Political Science* (BJPS), *International Organization* (IO), and *Political Analysis* (PA). The frame is purposive rather than a census of all political-science publications; findings should therefore be generalized to this journal-and-period frame.
+
+## 6.2 Journal Selection
+
+The first three journals (APSR, AJPS, and JoP) were selected as the core general-interest political-science outlets. BJPS broadened coverage of leading general political science outside the United States; IO added international-relations coverage; and PA added methods-oriented research. Together, the six outlets were chosen to cover American politics, comparative politics, international relations, and political methodology while keeping the review and replication-data collection feasible. Journal names and abbreviations are recorded in the dataset index.
+
+## 6.3 Search and Identification of Relevant Papers
+
+Papers were identified through a combination of journal searches, an arXiv catalog of ranking applications, reference mining, forward-citation searches, and verification of papers already present in the standardization pipeline. Searches included the literal term “ranking” and alternative instrument language that may not use that word in an abstract: most-important-problem (MIP) and top-issue questions; Schwartz and Rokeach values; rank-ordered logit and Plackett--Luce; best--worst scaling/MaxDiff; forced-choice; and “top three” or “select three.” This process identified 57 candidate papers across the six journals (APSR: 13; AJPS: 13; JoP: 18; BJPS: 5; IO: 4; PA: 4).
+
+## 6.4 Initial Eligibility and Replication-Data Screening
+
+Candidates were retained for the standardized database when they used a survey instrument in which respondents directly provided an ordering, a full or partial ranking, a top-$k$ selection, or a pick-then-rank response; use of the measure as either an outcome or covariate qualified. Papers were excluded at this stage when “ranking” referred only to a regression outcome, ordered logit, or ranked-choice voting institution rather than a respondent-level survey measure. Forced-choice conjoint studies were also excluded because respondents make binary choices and any ordering is reconstructed by the analyst. For otherwise eligible papers, the team sought public replication packages or the underlying external survey data. Papers for which the ranking variables were absent, inaccessible, unusable, or still required further investigation were not added to the analysis-ready database, although they remain documented in the literature-review inventory.
+
+## 6.5 Data-Level Eligibility Review
+
+Each acquired package was inspected against the paper and, where useful, its replication code before standardization. The final rule requires directly available respondent-level preference data: respondents must themselves rank/order items or provide item-specific ratings that support the recorded preference measure. Inferred or aggregate rankings were excluded when constructed from non-ranking data, such as time-allocation budgets or conjoint posteriors. Examples of reviewed-but-excluded papers include Pedersen (2025), whose ordering would be inferred by sorting time allocations, and Hanretty, Lauderdale, and Vivyan (2020), whose issue ranking is an electorate-level Bayesian posterior rather than an individual respondent ranking. Rows that could not yield a valid ranking in the source data were also omitted where the relevant standardized file requires a complete permutation; expected design-driven partial rankings are retained and coded as missing for unelicited positions.
+
+## 6.6 Final Analytic Database
+
+The resulting analysis-ready database contains 46 labeled datasets, each corresponding to one standardized file listed in Section 3. These datasets cover 27 distinct papers and include separate labeled files for substantively distinct survey tasks or pairwise treatment comparisons from multi-arm studies. Six unlabeled multi-arm parent files are retained in `political-rankings/` for provenance and are not counted among the 46 analysis-ready datasets. Two of the labeled datasets — `deliberation` (Niemeyer et al. 2024) and `principles` (Searing, Jacoby & Tyner 2019) — do not ship their standardized CSV in this repository because the authors' Harvard Dataverse terms prohibit redistribution of the raw data; the `R/Standardize_*.R` scripts for these two studies are retained so users can download the Dataverse file and reproduce the standardized CSV locally. All labeled files are validated against the common schema; the literature-review inventory records the screened papers not represented in this final database and the reason for their exclusion or deferral.
+
+\newpage
+
+# 7. AI Usage
+
+## First Release
+
+Timeline
+
+- Early stage (September 2025 to December 2025)
+- Anthropic released Claude Opus 4.6 (February 2026)
+- Later stage (February 2026 to July 2026)
+
+### Background
+
+In the early stage of our research (which took place from September 2025 to December 2025), we manually identified relevant studies from the *American Political Science Review*, *American Journal of Political Science*, and *Journal of Politics*, checked the availability of replication packages, assessed the structures of raw data, and standardized raw rankings.
+
+On February 5, 2026, Anthropic released Claude Opus 4.6. This technological development paved the way for us to expand our project in an automated and creative way. Here, we record how we leveraged agentic AI to refine our work.
+
+In the later stage (which took place from February 2026 to July 2026), we used AI-assisted coding to expand the scope of our data collection efforts, using our manually constructed framework as an example. Using AI, we added three additional journals to search for existing ranking data, including the *British Journal of Political Science*, *International Organizations*, and *Political Analysis*. As a robustness check, we also applied the same procedure to the first three journals. Using our manually written code for standardization, we then processed raw ranking data in additional studies using AI.
+
+Thus, we used AI tools as research and programming assistants during construction of this database. We used AI to help us develop and expand a literature review, identify potential papers and replication-package locations, summarize documentation, draft and revise standardization code, and prepare this codebook. We also used AI to flag potential inconsistencies in raw files, variable names, and ranking encodings for subsequent review. The AI models we used include
+
+- Claude Opus 4.6
+- Claude Opus 4.7
+
+### How We Used Agentic AI
+
+Our usage of AI is based on our ongoing learning experience. Thus, **we did not use a single, pre-refined prompt for executing a single task, let alone the entire data collection and processing, in one session**. Rather, our usage of AI has been cumulative: given our existing results, we asked AI to replicate, extend, and refine them. The principle in this approach is to search the space of potential studies using ranking data as closely as possible, even when doing so may return more irrelevant studies. In other words, we prioritized reducing False Negative rates by tolerating increased False Positive rates. While our future release may leverage a more systematic approach, our first release depends on our trials and errors in using AI.
+
+When we started using agentic AI, we used a single CSV file that records all manually collected studies in the first three journals as a benchmark. We then tried a few short and unplanned prompts, referring to the CSV file, to examine whether AI can replicate our data collection in the additional three journals. Once we obtained the first set of results, we then asked AI to further search for papers we may have missed in the first round of research. Meanwhile, we also checked if AI could identify any missing papers from the first three journals. All prompts we used were interactive. Sometimes, AI did not return results that we intended, and in this case, we had to write a different prompt (short and unplanned) to see if different wordings may yield our intended results. A better and more reproducible approach would be to create and refine a single prompt that returns all relevant studies (with validation), and we leave our future releases to accommodate such an approach.
+
+Regarding standardization, we used our manually written code for our earlier results as examples for AI to similarly process new raw ranking datasets. Instead of processing all datasets simultaneously, we used AI to process each dataset, separately. We also used AI to identify potential issues and resolve the problems, some of which are recorded above.
+
+In terms of project management, we also created a single markdown file (CLAUDE.md) to clarify the overall goal of our project. Thus, AI regularly referred to and updated the documentation as we interactively used it. This documentation recorded study-specific information, some of which is re-used in this codebook. The final version of our documentation includes the following scope condition (i.e. this is **NOT** a prompt itself):
+
+> Under this scope condition, sweep the six target journals for any ranking-data papers I might have missed in the existing *LitRev_RankingData.md*. Verify each candidate carefully, both scope fit (does the paper actually collect ranking data from respondents, or from observational sources under the widened reading?) and data availability (does a formal author-deposited replication package exist?).
+
+> Scope condition:
+
+> Journals: APSR, AJPS, JoP, BJPS, IO, PA
+
+> Years: 2005–2025
+
+> Inclusion: Paper uses a ranking or ordering question (respondents order items along some dimension) and collects ranking data from respondents. Full rankings, partial rankings, top-k, and pick-then-rank designs all qualify. Both outcome-use and covariate-use are included.
+
+> Exclusion: Papers that mention "ranking" but do not collect ranking data from respondents are out. Forced-choice paired conjoints fall in this category. Also excluded: papers where "ranking" refers only to regression outcomes, ordered logits, RCV-as-institution, rating-only conjoints, and clustering/scaling papers whose inputs aren't ranking-derived.
+
+> Data Availability: Formal author-deposited replication package required.
+
+Finally, we used AI to create and host our corresponding website https://political-rankings.github.io/.
+
+
+
+<!-- For study selection, Claude Opus 4.6 was given specific instructions regarding the scope condition of this project using the prompt: -->
+
+<!-- Under this scope condition, sweep the six target journals for any ranking-data papers I might have missed in the existing *LitRev_RankingData.md*. Verify each candidate carefully, both scope fit (does the paper actually collect ranking data from respondents, or from observational sources under the widened reading?) and data availability (does a formal author-deposited replication package exist?)." -->
+
+<!-- Scope condition: -->
+
+<!-- Journals: APSR, AJPS, JoP, BJPS, IO, PA -->
+
+<!-- Years: 2005–2025 -->
+
+<!-- Inclusion: Paper uses a ranking or ordering question (respondents order items along some dimension) and collects ranking data from respondents. Full rankings, partial rankings, top-k, and pick-then-rank designs all qualify. Both outcome-use and covariate-use are included. -->
+
+<!-- Exclusion: Papers that mention "ranking" but do not collect ranking data from respondents are out. Forced-choice paired conjoints fall in this category. Also excluded: papers where "ranking" refers only to regression outcomes, ordered logits, RCV-as-institution, rating-only conjoints, and clustering/scaling papers whose inputs aren't ranking-derived. -->
+
+<!-- Data Availability: Formal author-deposited replication package required. -->
+
+<!-- In the data standardization process, a subset of datasets was standardized manually. When we expanded the project's scope and coverage, we introduced AI assistance (Claude Opus 4.7) to scale the standardization process. The AI was given step-by-step instructions derived from the manually standardized datasets, which served as a template specifying the transformations required to move from raw replication data to the standardized schema. -->
+
+<!-- AI outputs were not treated as evidence or entered directly into the standardized data. The research team reviewed substantive inclusion and exclusion decisions against the published papers and available source materials; inspected the relevant raw data and replication code; and validated the resulting standardized files with the checks described in this codebook. All final dataset contents, coding decisions, and prose remain the responsibility of the authors. -->
+
+\newpage
+
+# 8. Version History
+
+- **v0.0.8** (2026-12-02): Removed the raw data and standardized files for Niemeyer et al. (2024) and Searing, Jacoby & Tyner (2019) (Harvard Dataverse redistribution restriction). The `R/Standardize_Niemeyeretal2024.R` and `R/Standardize_SearingJacobyTyner2019.R` scripts are retained with headers showing how to download from Dataverse and run standardization locally.
+- **v0.0.7** (2026-09-10): Included information on how AI was used in the project.
+- **v0.0.6** (2026-09-10): Added the AI-usage disclosure.
+- **v0.0.5** (2026-09-10): Replaced boxed checkmarks in the sampling audit with plain pass markers and linked each study to its DOI.
+- **v0.0.4** (2026-09-10): Added the paper-level sampling audit table.
+- **v0.0.3** (2026-09-10): Added the sampling-procedure documentation.
+- **v0.0.2** (2026-07-14): Initial codebook.

@@ -52,7 +52,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export the standardized CSV
-write_csv(dt, here("standardized", "doshi-etal-2019.csv"))
+write_csv(dt, here("political-rankings", "doshi-etal-2019.csv"))
 
 # 7. Finalize schema (drop ch_ prefix, insert ranking column between items and
 #    treat -- ranking is NA for this file per finalize special-case, since

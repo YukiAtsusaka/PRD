@@ -4,7 +4,7 @@ library(readr)
 library(haven)
 
 # 1. Load raw
-df <- read_sav(here("raw", "Katrina_Blame_Data.sav"))
+df <- read_sav(here("raw", "MalhotraKuo2008.sav"))
 
 # 2. Items
 rank_columns <- c("blanco", "brown", "bush", "chertoff", "landrieu", "nagin", "vitter")
@@ -39,7 +39,7 @@ build_split <- function(df, base_arm, treat_arm, out_name) {
     select(unit, id, treat, starts_with("ch_"),
            form, female, age, educ, ideology, partyid3)
   names(d) <- tolower(names(d))
-  write_csv(d, here("standardized", out_name))
+  write_csv(d, here("political-rankings", out_name))
   cat(sprintf("  %s: %d rows (control -> treat=0, cue arm %d -> treat=1)\n",
               out_name, nrow(d), treat_arm))
   invisible(d)

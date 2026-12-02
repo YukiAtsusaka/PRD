@@ -1,11 +1,9 @@
 library(dplyr)
-library(tidyr)
-library(stringr)
 library(here)
 library(readr)
 
 # 1. Load
-df <- read_csv(here("raw", "costa_study3.csv"), show_col_types = FALSE)
+df <- read_csv(here("raw", "Costa2020.csv"), show_col_types = FALSE)
 
 # 2. Items
 label_to_ch <- c(
@@ -79,7 +77,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "costa-2020.csv"))
+write_csv(dt, here("political-rankings", "costa-2020.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

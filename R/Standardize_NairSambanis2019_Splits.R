@@ -5,7 +5,7 @@ library(readr)
 library(readxl)
 
 # 1. Load raw
-df <- readxl::read_excel(here::here("raw", "NairandSambanis2019.xlsx"))
+df <- readxl::read_excel(here::here("raw", "NairSambanis2019.xlsx"))
 
 # 2. Items
 items <- c("ch_Indian", "ch_Kashmiri", "ch_Religion", "ch_Occupation")
@@ -44,7 +44,7 @@ build_split <- function(df, base_arm, treat_arm, out_name) {
               group1_control, group2_violence, group3_growth,
               group4_int_inst, group5_geography, D_clean, treat_prime))
   names(d) <- tolower(names(d))
-  write_csv(d, here("standardized", out_name))
+  write_csv(d, here("political-rankings", out_name))
   cat(sprintf("  %s: %d rows (control -> treat=0, prime arm %d -> treat=1)\n",
               out_name, nrow(d), treat_arm))
   invisible(d)

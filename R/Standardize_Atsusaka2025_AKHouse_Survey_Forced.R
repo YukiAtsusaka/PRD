@@ -1,12 +1,11 @@
 library(dplyr)
-library(stringr)
 library(here)
 library(readr)
 
 # 1. Load
-col_names <- names(read_csv(here("raw", "qualtrics_Alaska_nonnumeric.csv"),
+col_names <- names(read_csv(here("raw", "Atsusaka2025_Alaska.csv"),
                             n_max = 0, show_col_types = FALSE))
-df <- read_csv(here("raw", "qualtrics_Alaska_nonnumeric.csv"),
+df <- read_csv(here("raw", "Atsusaka2025_Alaska.csv"),
                skip = 3, col_names = col_names, show_col_types = FALSE)
 
 # 2. Items
@@ -48,7 +47,7 @@ names(dt) <- tolower(names(dt))
 glimpse(dt)
 
 # 6. Export
-write_csv(dt, here("standardized", "atsusaka-2025-house-full.csv"))
+write_csv(dt, here("political-rankings", "atsusaka-2025-house-full.csv"))
 
 # Finalize schema: drop ch_ prefix and add ranking summary column
 source(here::here("R", "finalize_schema.R"))

@@ -35,7 +35,7 @@ library(here)
   "corstange-2022-sy2017.csv",        "partial",     6L,
   "corstange-york-2018.csv",           "partial",     6L,
   "costa-2020.csv",                   "partial",    10L,
-  "deitrich-2016.csv",                "partial",     5L,
+  "dietrich-2016.csv",                "partial",     5L,
   "doshi-etal-2019.csv",              "partial",   189L,
   "egan-2014.csv",                    "full",        3L,
   "fang-li-2020.csv",                  "marginal",    7L,
@@ -45,11 +45,11 @@ library(here)
   "haas-lindstam-2023-inclusive.csv", "full",      3L,
   "haas-lindstam-2023-exclusive.csv", "full",      3L,
   "jacoby-2014.csv",                  "full",        7L,
-  "krupnov-levine-2019.csv",           "partial",     6L,  # only ineq + health ranked; other 4 items NA throughout
-  "krupnov-levine-2019-humaninterest.csv", "partial", 6L,  # pairwise split: control vs human-interest
-  "krupnov-levine-2019-statspct.csv",      "partial", 6L,  # pairwise split: control vs stats %
-  "krupnov-levine-2019-statsn.csv",        "partial", 6L,  # pairwise split: control vs stats N
-  "krupnov-levine-2019-statsndenom.csv",   "partial", 6L,  # pairwise split: control vs stats N+denom
+  "krupnikov-levine-2019.csv",           "partial",     6L,  # only ineq + health ranked; other 4 items NA throughout
+  "krupnikov-levine-2019-humaninterest.csv", "partial", 6L,  # pairwise split: control vs human-interest
+  "krupnikov-levine-2019-statspct.csv",      "partial", 6L,  # pairwise split: control vs stats %
+  "krupnikov-levine-2019-statsn.csv",        "partial", 6L,  # pairwise split: control vs stats N
+  "krupnikov-levine-2019-statsndenom.csv",   "partial", 6L,  # pairwise split: control vs stats N+denom
   "lingreenberg-2023.csv",            "full",        8L,
   "malhotra-kuo-2008.csv",             "full",        7L,
   "malhotra-kuo-2008-office.csv",         "full",     7L,  # pairwise split: control vs +office cue
@@ -62,14 +62,15 @@ library(here)
   "nair-sambanis-2019-growth.csv",    "partial",   4L,  # pairwise split: control vs economic growth prime
   "nair-sambanis-2019-army.csv",      "partial",   4L,  # pairwise split: control vs army prime
   "nair-sambanis-2019-map.csv",       "partial",   4L,  # pairwise split: control vs map prime
-  "niemeyer-etal-2023.csv",            "full",        5L,
+  "niemeyer-etal-2024.csv",            "full",        5L,  # Retained for local re-run; Harvard Dataverse-restricted data
+
   "pradel-etal-2024.csv",              "full",        4L,
   "pradel-etal-2024-uncivil.csv",         "full",     4L,
   "pradel-etal-2024-intolerant.csv",      "full",     4L,
   "pradel-etal-2024-threatening.csv",     "full",     4L,
   "pradel-etal-2024-groupeffect.csv",     "full",     4L,
   "rathbun-pomeroy-2022.csv",          "full",        9L,
-  "searing-etal-2019.csv",      "full",        9L
+  "searing-etal-2019.csv",      "full",        9L  # Retained for local re-run; Harvard Dataverse-restricted data
 )
 
 .build_ranking <- function(df, item_cols, rank_type) {
@@ -95,7 +96,7 @@ finalize_csv <- function(filename) {
                     filename))
     return(invisible(NULL))
   }
-  path <- here("standardized", filename)
+  path <- here("political-rankings", filename)
   df <- read_csv(path, show_col_types = FALSE, name_repair = "minimal")
 
   # Identify item columns. Three possible incoming layouts:
