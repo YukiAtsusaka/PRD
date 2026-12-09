@@ -1,7 +1,7 @@
 ---
 title: "Guide to the Database of Ranking Data in Political Science\\thanks{This guide is a supplementary document to our manuscript ``Ranking Data in Political Science''.}"
 author:
-  - "Yuki Atsusaka\\orcidlink{0000-0001-5365-1876}\\thanks{Assistant Professor, Hobby School of Public Affairs, University of Houston ([atsusaka@uh.edu]). Corresponding author.}"
+  - "Yuki Atsusaka\\orcidlink{0000-0001-5365-1876}\\thanks{Assistant Professor, Hobby School of Public Affairs, University of Houston (atsusaka@uh.edu). Corresponding author.}"
   - "Shubhangi Singh\\orcidlink{0009-0005-6284-9872}\\thanks{Ph.D. Candidate, Department of Economics, University of Houston (ssingh58@cougarnet.uh.edu).}"
 date: "2026-12-02 (Version 0.0.8)"
 
@@ -28,7 +28,7 @@ output:
 
 **How to cite this database**
 
-> Atsusaka, Y. and Singh, S. 2026. "Ranking Data in Political Science." *Working Paper*.
+> Atsusaka, Y. and Singh, S. 2026. "Ranking Data in Political Science." *Forthcoming in Scientific Data*.
 
 **What this database is**
 
@@ -36,7 +36,7 @@ This is a database of ranking data in political science — a collection of rank
 
 **Access and links**
 
-- Archived release: <https://political-rankings.github.io>
+- Archived release: <https://political-rankings.github.io/data>
 - Project repository: <https://github.com/YukiAtsusaka/PRD>
 - Maintainer contact: [atsusaka\@uh.edu](mailto:atsusaka@uh.edu){.email}
 
