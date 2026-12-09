@@ -4,7 +4,7 @@ library(readr)
 library(haven)
 
 # 1. Load raw
-df <- read_dta(here("raw", "KrupnovLevine2019.dta"))
+df <- read_dta(here("raw", "KrupnikovLevine2019.dta"))
 
 # 2. Items + treatment recoding
 items <- c("ch_federaldebt", "ch_unemployment", "ch_ineq", "ch_health",
@@ -44,17 +44,17 @@ build_split <- function(df, base_arm, treat_arm, out_name) {
 # 5. Build the 4 pairwise splits
 cat("Building 4 pairwise splits of Krupnikov & Levine 2019:\n")
 build_split(df, base_arm = 0L, treat_arm = 1L,
-            out_name = "krupnov-levine-2019-humaninterest.csv")
+            out_name = "krupnikov-levine-2019-humaninterest.csv")
 build_split(df, base_arm = 0L, treat_arm = 2L,
-            out_name = "krupnov-levine-2019-statspct.csv")
+            out_name = "krupnikov-levine-2019-statspct.csv")
 build_split(df, base_arm = 0L, treat_arm = 3L,
-            out_name = "krupnov-levine-2019-statsn.csv")
+            out_name = "krupnikov-levine-2019-statsn.csv")
 build_split(df, base_arm = 0L, treat_arm = 4L,
-            out_name = "krupnov-levine-2019-statsndenom.csv")
+            out_name = "krupnikov-levine-2019-statsndenom.csv")
 
 # 6. Finalize schema for all 4 splits
 source(here::here("R", "finalize_schema.R"))
-finalize_csv("krupnov-levine-2019-humaninterest.csv")
-finalize_csv("krupnov-levine-2019-statspct.csv")
-finalize_csv("krupnov-levine-2019-statsn.csv")
-finalize_csv("krupnov-levine-2019-statsndenom.csv")
+finalize_csv("krupnikov-levine-2019-humaninterest.csv")
+finalize_csv("krupnikov-levine-2019-statspct.csv")
+finalize_csv("krupnikov-levine-2019-statsn.csv")
+finalize_csv("krupnikov-levine-2019-statsndenom.csv")

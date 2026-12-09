@@ -18,7 +18,7 @@ library(readxl)
 # Each split pairs the control (0) against one treatment, relabeled to 1.
 
 # 1. Load raw
-df <- readxl::read_excel(here::here("raw", "Boudreauetal2019.xlsx"))
+df <- readxl::read_excel(here::here("raw", "BoudreauMacKenzieSimmons2019.xlsx"))
 
 # 2. Items
 items <- c("ch_Clark", "ch_Officers", "ch_Hahn", "ch_Steinberg",

@@ -1,3 +1,30 @@
+# =====================================================================
+# DATA ACCESS NOTE — Searing, Jacoby & Tyner (2019, APSR)
+#
+# The authors' Harvard Dataverse terms prohibit redistribution of the raw
+# data outside of Dataverse. The PRD therefore does NOT ship the raw file
+# or the standardized CSV for this study. This script is retained so a
+# user who downloads the raw file from Dataverse can reproduce the
+# standardized CSV locally.
+#
+# TO RUN THIS SCRIPT:
+#   1. Open the paper's APSR page:
+#        https://doi.org/10.1017/S0003055418000692
+#      Click the "Replication Data" link to the Harvard Dataverse record.
+#   2. Download the replication file:
+#        SearingJacobyTyner2019.txt
+#      (the supplementary SearingJacobyTyner2019_mpvalues.dta is not used
+#      by this script and does not need to be downloaded.)
+#   3. Save it to:
+#        raw/SearingJacobyTyner2019.txt
+#   4. From the repository root:
+#        source("R/Standardize_SearingJacobyTyner2019.R")
+#   5. The script produces:
+#        political-rankings/searing-etal-2019.csv
+#
+# Do NOT commit the produced CSV back to this repository.
+# =====================================================================
+
 library(dplyr)
 library(tidyr)
 library(here)

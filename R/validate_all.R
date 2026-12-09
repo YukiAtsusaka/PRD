@@ -56,7 +56,7 @@ TYPES <- c(
   `corstange-2022-sy2017`                  = "partial",
   `corstange-york-2018`                     = "partial",
   `costa-2020`                             = "partial",
-  `deitrich-2016`                          = "partial",
+  `dietrich-2016`                          = "partial",
   `doshi-etal-2019`                        = "partial",
   `egan-2014`                              = "full",
   `fang-li-2020`                            = "marginal",
@@ -67,11 +67,11 @@ TYPES <- c(
   `haas-lindstam-2023-inclusive`         = "full",
   `hanretty-2020`                          = "full",
   `jacoby-2014`                            = "full",
-  `krupnov-levine-2019`                     = "partial",  # only ineq + health ranked; other 4 items NA throughout
-  `krupnov-levine-2019-humaninterest`       = "partial",
-  `krupnov-levine-2019-statsn`              = "partial",
-  `krupnov-levine-2019-statsndenom`         = "partial",
-  `krupnov-levine-2019-statspct`            = "partial",
+  `krupnikov-levine-2019`                     = "partial",  # only ineq + health ranked; other 4 items NA throughout
+  `krupnikov-levine-2019-humaninterest`       = "partial",
+  `krupnikov-levine-2019-statsn`              = "partial",
+  `krupnikov-levine-2019-statsndenom`         = "partial",
+  `krupnikov-levine-2019-statspct`            = "partial",
   `lingreenberg-2023`                      = "full",
   `malhotra-kuo-2008`                       = "full",
   `malhotra-kuo-2008-both`                  = "full",
@@ -84,7 +84,8 @@ TYPES <- c(
   `nair-sambanis-2019-growth`            = "partial",
   `nair-sambanis-2019-map`               = "partial",
   `nair-sambanis-2019-protest`           = "partial",
-  `niemeyer-etal-2023`                      = "full",
+  # Retained for local re-run; raw data not redistributed (Harvard Dataverse).
+  `niemeyer-etal-2024`                      = "full",
   `pedersen-2025`                          = "full",
   `pradel-etal-2024`                        = "full",
   `pradel-etal-2024-groupeffect`            = "full",
@@ -92,6 +93,7 @@ TYPES <- c(
   `pradel-etal-2024-threatening`            = "full",
   `pradel-etal-2024-uncivil`                = "full",
   `rathbun-pomeroy-2022`                    = "full",
+  # Retained for local re-run; raw data not redistributed (Harvard Dataverse).
   `searing-etal-2019`                = "full"
 )
 

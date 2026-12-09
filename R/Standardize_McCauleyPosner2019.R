@@ -5,7 +5,7 @@ library(readr)
 library(readxl)
 
 # 1. Load
-df <- readxl::read_excel(here::here("raw", "McCauleyandPosner2019.xlsx"))
+df <- readxl::read_excel(here::here("raw", "McCauleyPosner2019.xlsx"))
 
 # 2. Items (raw labels first; standardized ch_* names mapped below)
 items <- c("National", "Religion", "Ethnic", "Occupation", "Gender", "Other")

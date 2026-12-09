@@ -2,3 +2,8 @@
 .Rhistory
 .RData
 .Ruserdata
+.positai
+
+# Harvard Dataverse-restricted outputs (produced locally if user downloads raw from Dataverse; not redistributed)
+political-rankings/niemeyer-etal-2024.csv
+political-rankings/searing-etal-2019.csv

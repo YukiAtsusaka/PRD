@@ -7,7 +7,7 @@
 # Every estimate is reported with a 95% confidence interval.
 #
 #   atsusaka-kim-2025    bias-corrected average rank of each identity    (rankingQ::imprr_direct)
-#   krupnov-levine-2019  % ranking health care first, by arm            (Wald binomial CI)
+#   krupnikov-levine-2019  % ranking health care first, by arm            (Wald binomial CI)
 #   haas-lindstam-2023   Fig. 5: demand for Hindu vs Muslim leadership  (shares + pro-Hindu bias by arm)
 #   corstange-york-2018  proportions of the three respondent clusters   (Wald binomial CI)
 #
@@ -226,8 +226,8 @@ p3 <- ggplot(cy_clust, aes(cluster, pct)) +
   base_theme
 
 
-# ── 4. krupnov-levine-2019 — % ranking health first, by arm (Wald CI) ─────────
-kl <- rd("krupnov-levine-2019.csv")
+# ── 4. krupnikov-levine-2019 — % ranking health first, by arm (Wald CI) ─────────
+kl <- rd("krupnikov-levine-2019.csv")
 kl_top1 <- kl %>%
   filter(!is.na(treat), !is.na(health_rank1)) %>%
   group_by(treat) %>%
@@ -236,10 +236,10 @@ kl_top1 <- kl %>%
          pct = 100 * p, lo = 100 * (p - Z * se), hi = 100 * (p + Z * se))
 arm_kl <- c(`0` = "Control", `1` = "Human\ninterest", `2` = "Stats:\n%",
             `3` = "Stats:\nN", `4` = "Stats:\nN+denom")
-cat("\n== krupnov-levine-2019: % ranking health care first, by arm, 95% CI ==\n")
+cat("\n== krupnikov-levine-2019: % ranking health care first, by arm, 95% CI ==\n")
 print(kl_top1)
-results$krupnov <- kl_top1 %>%
-  transmute(study = "krupnov-levine-2019",
+results$krupnikov <- kl_top1 %>%
+  transmute(study = "krupnikov-levine-2019",
             group = str_replace_all(arm_kl[as.character(treat)], "\n", " "),
             statistic = "pct_health_first",
             value = round(pct, 1), ci_lo = round(lo, 1), ci_hi = round(hi, 1))

@@ -5,7 +5,7 @@ library(readr)
 library(readxl)
 
 # 1. Load
-df <- readxl::read_excel(here::here("raw", "HaasandLindstam2023.xlsx"))
+df <- readxl::read_excel(here::here("raw", "HaasLindstam2023.xlsx"))
 
 # 2. Keep Hindu respondents only; drop Muslim respondents (Religion == 2).
 df <- df %>% filter(Religion == 1L)

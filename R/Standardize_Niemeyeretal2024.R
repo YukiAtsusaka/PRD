@@ -1,3 +1,28 @@
+# =====================================================================
+# DATA ACCESS NOTE — Niemeyer, Veri, Dryzek & Bächtiger (2024, APSR)
+#
+# The authors' Harvard Dataverse terms prohibit redistribution of the raw
+# data outside of Dataverse. The PRD therefore does NOT ship the raw file
+# or the standardized CSV for this study. This script is retained so a
+# user who downloads the raw file from Dataverse can reproduce the
+# standardized CSV locally.
+#
+# TO RUN THIS SCRIPT:
+#   1. Open the paper's APSR page:
+#        https://doi.org/10.1017/S0003055423000023
+#      Click the "Replication Data" link to the Harvard Dataverse record.
+#   2. Download the replication file:
+#        Niemeyeretal2024.xlsx  (sheet: "Sheet1")
+#   3. Save it to:
+#        raw/Niemeyeretal2024.xlsx
+#   4. From the repository root:
+#        source("R/Standardize_Niemeyeretal2024.R")
+#   5. The script produces:
+#        political-rankings/niemeyer-etal-2024.csv
+#
+# Do NOT commit the produced CSV back to this repository.
+# =====================================================================
+
 library(dplyr)
 library(tidyr)
 library(stringr)
@@ -6,7 +31,7 @@ library(readr)
 library(readxl)
 
 # 1. Load
-df <- read_excel(here("raw", "Niemeyer_2023_FNQCJ.xlsx"),
+df <- read_excel(here("raw", "Niemeyeretal2024.xlsx"),
                  sheet = "Sheet1")
 
 # 2. Items (5 road-management policy options, ordered by policy ID from the
@@ -69,8 +94,8 @@ names(dt_out) <- tolower(names(dt_out))
 glimpse(dt_out)
 
 # 6. Export
-write_csv(dt_out, here("political-rankings", "niemeyer-etal-2023.csv"))
+write_csv(dt_out, here("political-rankings", "niemeyer-etal-2024.csv"))
 
 # 7. Finalize schema (drop ch_ prefix, add ranking summary column)
 source(here::here("R", "finalize_schema.R"))
-finalize_csv("niemeyer-etal-2023.csv")
+finalize_csv("niemeyer-etal-2024.csv")

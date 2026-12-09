@@ -5,7 +5,7 @@ library(readr)
 library(readxl)
 
 # 1. Load
-df <- readxl::read_excel(here::here("raw", "NairandSambanis2019.xlsx"))
+df <- readxl::read_excel(here::here("raw", "NairSambanis2019.xlsx"))
 
 # 2. Items
 items <- c("ch_Indian", "ch_Kashmiri", "ch_Religion", "ch_Occupation")

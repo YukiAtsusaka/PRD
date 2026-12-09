@@ -4,7 +4,7 @@ library(readr)
 library(readxl)
 
 # 1. Load + keep Hindu respondents only
-df <- readxl::read_excel(here::here("raw", "HaasandLindstam2023.xlsx")) %>%
+df <- readxl::read_excel(here::here("raw", "HaasLindstam2023.xlsx")) %>%
   filter(Religion == 1L)
 
 # 2. Reconstruct 3-item ranking (see main script)
